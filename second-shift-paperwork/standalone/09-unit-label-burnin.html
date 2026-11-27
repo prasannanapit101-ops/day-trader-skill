@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Shift — Unit Label &amp; 72-Hour Burn-In Sheet (A4)</title>
+<style>
+/* ============================================================
+   SECOND SHIFT — print stylesheet for all shop paperwork
+   Design rule: black on white only. No ink-heavy fills, so these
+   photocopy and duplicate cleanly onto carbonless (NCR) books.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #dedede;
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---- the sheet -------------------------------------------------- */
+.sheet {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 10mm;
+  padding: 11mm 12mm;
+  overflow: hidden;
+}
+.sheet.a4 { width: 210mm; min-height: 297mm; }
+.sheet.a5 { width: 148mm; min-height: 210mm; padding: 8mm 9mm; }
+.sheet.a6 { width: 105mm; min-height: 148mm; padding: 6mm 7mm; }
+.sheet.a3 { width: 297mm; min-height: 420mm; padding: 16mm 18mm; }
+.sheet.land { width: 297mm; min-height: 210mm; }
+.sheet.a5.land { width: 210mm; min-height: 148mm; }
+
+@media screen {
+  body { padding: 8mm 0 20mm; }
+  .sheet { box-shadow: 0 1px 8px rgba(0,0,0,.28); }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .noprint { display: none !important; }
+}
+
+/* ---- masthead --------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.6pt solid #111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.wordmark {
+  font-size: 15pt;
+  font-weight: bold;
+  letter-spacing: 1.6pt;
+  line-height: 1;
+}
+.wordmark.sm { font-size: 11pt; letter-spacing: 1.2pt; }
+.tagline {
+  font-size: 6.6pt;
+  letter-spacing: 1.4pt;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 1.2mm;
+}
+.shop-meta {
+  text-align: right;
+  font-size: 6.8pt;
+  line-height: 1.45;
+  color: #222;
+}
+
+/* ---- document title --------------------------------------------- */
+.doctitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 2.5mm;
+}
+.doctitle h1 {
+  font-size: 10.5pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: bold;
+}
+.doctitle .np {
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+  font-size: 9pt;
+  color: #333;
+}
+.copyflag {
+  font-size: 6.4pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border: .6pt solid #111;
+  padding: .8mm 2mm;
+  font-weight: bold;
+}
+
+/* ---- fields ----------------------------------------------------- */
+.grid { display: flex; gap: 4mm; }
+.grid > * { flex: 1; }
+
+.f {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  margin-bottom: 2.1mm;
+  font-size: 7.6pt;
+}
+.f .lbl {
+  white-space: nowrap;
+  font-size: 6.6pt;
+  letter-spacing: .5pt;
+  text-transform: uppercase;
+  color: #333;
+  padding-bottom: .4mm;
+}
+.f .line {
+  flex: 1;
+  border-bottom: .5pt solid #666;
+  min-height: 3.6mm;
+}
+.f .line.tight { border-bottom: .5pt dotted #999; }
+
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th {
+  font-size: 6.4pt;
+  letter-spacing: .7pt;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: .9pt solid #111;
+  border-top: .9pt solid #111;
+  padding: 1.4mm 1.5mm;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+table.tbl td {
+  border-bottom: .4pt solid #bbb;
+  padding: 1.6mm 1.5mm;
+  vertical-align: top;
+  font-size: 7.8pt;
+}
+table.tbl td.num, table.tbl th.num { text-align: right; }
+table.tbl tr.tall td { height: 7.5mm; }
+.ruled td { border-bottom: .5pt solid #555 !important; }
+
+/* ---- blocks ----------------------------------------------------- */
+.box {
+  border: .7pt solid #111;
+  padding: 2.4mm 3mm;
+  margin-bottom: 2.6mm;
+}
+.box.grey { background: #f4f4f4; }
+.box .boxh {
+  font-size: 6.6pt;
+  letter-spacing: 1.1pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.6mm;
+}
+.section-h {
+  font-size: 7pt;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: .7pt solid #111;
+  padding-bottom: 1mm;
+  margin: 3.4mm 0 2mm;
+}
+.small { font-size: 6.8pt; line-height: 1.45; }
+.xs { font-size: 6.2pt; line-height: 1.4; color: #333; }
+.muted { color: #555; }
+.center { text-align: center; }
+.right { text-align: right; }
+.b { font-weight: bold; }
+.mt0 { margin-top: 0; }
+.mb0 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.accent { color: #0d5c63; }
+
+/* ---- checkbox --------------------------------------------------- */
+.cb {
+  display: inline-block;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: .6pt solid #111;
+  margin-right: 1.2mm;
+  vertical-align: -.35mm;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; font-size: 7.2pt; }
+.checks .c { white-space: nowrap; }
+
+/* ---- signature -------------------------------------------------- */
+.sigs { display: flex; gap: 8mm; margin-top: 4mm; }
+.sig { flex: 1; }
+.sig .rule { border-bottom: .7pt solid #111; height: 9mm; }
+.sig .cap {
+  font-size: 6.2pt;
+  letter-spacing: .8pt;
+  text-transform: uppercase;
+  padding-top: 1mm;
+  color: #333;
+}
+
+/* ---- totals ----------------------------------------------------- */
+.totals { width: 62mm; margin-left: auto; }
+.totals .tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: .4pt solid #ccc;
+  padding: 1.3mm 0;
+  font-size: 7.8pt;
+}
+.totals .tr.grand {
+  border-bottom: 1.4pt double #111;
+  border-top: .9pt solid #111;
+  font-weight: bold;
+  font-size: 9pt;
+  padding-top: 1.8mm;
+}
+
+/* ---- footer ----------------------------------------------------- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 7mm;
+  border-top: .5pt solid #999;
+  padding-top: 1.4mm;
+  font-size: 6pt;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+/* ---- laptop condition diagram ---------------------------------- */
+.diagram { text-align: center; }
+.diagram svg { width: 100%; height: auto; }
+
+/* ---- price board / poster -------------------------------------- */
+.board h1 { font-size: 26pt; letter-spacing: 3pt; margin: 0; }
+.board .sub { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #0d5c63; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #888;
+  padding: 2.1mm 0;
+  font-size: 11pt;
+}
+.price-row .name { flex: 1; }
+.price-row .det { font-size: 8pt; color: #555; }
+.price-row .cost { font-weight: bold; white-space: nowrap; }
+.col2 { column-count: 2; column-gap: 12mm; }
+
+/* ---- labels / stickers ----------------------------------------- */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.tag {
+  width: 58mm;
+  height: 38mm;
+  border: .5pt dashed #777;
+  padding: 2mm 2.5mm;
+  font-size: 6.2pt;
+  line-height: 1.35;
+}
+.tag .tid { font-size: 13pt; font-weight: bold; letter-spacing: 1pt; }
+.seal {
+  width: 44mm;
+  height: 21mm;
+  border: .5pt dashed #777;
+  padding: 1.6mm;
+  font-size: 5.8pt;
+}
+.seal .sealtxt { font-weight: bold; font-size: 6.6pt; letter-spacing: .6pt; }
+
+/* ---- helper note (screen only) --------------------------------- */
+.screen-note {
+  max-width: 190mm;
+  margin: 0 auto 8mm;
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+}
+@media print { .screen-note { display: none; } }
+
+/* ---- board sizes (added for the price list) --------------------- */
+.sheet.board { width: 420mm; min-height: 594mm; padding: 0; }
+.sheet.board .band { background: #111; color: #fff; padding: 6mm 8mm; }
+.sheet.board .band .wordmark { color: #fff; font-size: 30pt; letter-spacing: 3pt; }
+
+</style>
+</head>
+<body>
+
+<p class="screen-note">
+  <b>Top half: stock labels.</b> Print on adhesive A4 label stock (the 63.5 × 38 mm, 3-across sheets
+  are common in Kathmandu) or plain paper and tape them on. The label lives on the base of the laptop
+  until it sells — it is what makes the unit traceable to the register and the warranty card.<br><br>
+  <b>Bottom half: the burn-in sheet.</b> 72 hours, ticked twice a day. No burn-in, no listing —
+  this sheet is the evidence that the 72-hour rule actually happened.
+</p>
+
+<section class="sheet a4">
+
+  <div class="masthead" style="margin-bottom:2.5mm;">
+    <div>
+      <div class="wordmark">SECOND SHIFT</div>
+      <div class="tagline">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta">
+      Unit labels · SS-001 and up<br>
+      <span class="xs">Stick on the base, beside the serial.</span>
+    </div>
+  </div>
+
+  <div class="tag-grid">
+    <!-- 9 labels -->
+    <div class="tag">
+      <div class="tid">SS-001</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-002</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-003</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-004</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-005</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-006</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-007</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-008</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+    <div class="tag">
+      <div class="tid">SS-009</div>
+      <div style="margin-top:.6mm;">Serial <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>Model <span style="display:inline-block;width:31mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div>In <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span> Sold <span style="display:inline-block;width:11mm;border-bottom:.4pt dotted #888;"></span></div>
+      <div style="margin-top:.8mm;font-size:5.6pt;letter-spacing:.3pt;">SECOND SHIFT · REPAIR · RESTORE · RESELL</div>
+    </div>
+  </div>
+
+  <div class="section-h" style="margin-top:6mm;">72-hour burn-in sheet — one per unit</div>
+
+  <div class="grid" style="margin-bottom:2mm;">
+    <div>
+      <div class="f"><span class="lbl">Unit ID</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Serial</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Model</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Started (date/time)</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Ends (date/time)</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Technician</span><span class="line"></span></div>
+    </div>
+  </div>
+
+  <table class="tbl" style="margin-bottom:2mm;">
+    <tr>
+      <th style="width:9%;">Check</th>
+      <th style="width:13%;">Hr 0</th>
+      <th style="width:13%;">Hr 12</th>
+      <th style="width:13%;">Hr 24</th>
+      <th style="width:13%;">Hr 36</th>
+      <th style="width:13%;">Hr 48</th>
+      <th style="width:13%;">Hr 60</th>
+      <th style="width:13%;">Hr 72</th>
+    </tr>
+    <tr class="tall"><td style="font-size:6.6pt;">Still running / no freeze</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tall"><td style="font-size:6.6pt;">CPU temp (write °C)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tall"><td style="font-size:6.6pt;">Battery % (unplugged test)</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tall"><td style="font-size:6.6pt;">No new dead pixels</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tall"><td style="font-size:6.6pt;">No unusual noise / smell</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr class="tall"><td style="font-size:6.6pt;">Wi-Fi still connected</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <div class="grid" style="gap:4mm;">
+    <div style="flex:1.4;">
+      <div class="f"><span class="lbl">Stress test used</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Faults found during burn-in</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Action taken</span><span class="line"></span></div>
+    </div>
+    <div style="flex:1;">
+      <div class="box" style="padding:2mm;margin:0;">
+        <div class="boxh" style="font-size:5.8pt;">Release to listing</div>
+        <div class="checks" style="font-size:6.8pt;flex-direction:column;gap:.9mm;">
+          <span class="c"><span class="cb"></span>72 hours completed</span>
+          <span class="c"><span class="cb"></span>QC checklist 31/31</span>
+          <span class="c"><span class="cb"></span>Wiped &amp; verified</span>
+          <span class="c"><span class="cb"></span>Listed on Hamrobazaar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>A unit that fails burn-in is not a loss — it is a warranty claim you avoided.</span>
+    <span>Second Shift · burn-in record</span>
+  </div>
+</section>
+
+</body>
+</html>

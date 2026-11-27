@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Shift — Warranty Card (A6, double-sided)</title>
+<style>
+/* ============================================================
+   SECOND SHIFT — print stylesheet for all shop paperwork
+   Design rule: black on white only. No ink-heavy fills, so these
+   photocopy and duplicate cleanly onto carbonless (NCR) books.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #dedede;
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---- the sheet -------------------------------------------------- */
+.sheet {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 10mm;
+  padding: 11mm 12mm;
+  overflow: hidden;
+}
+.sheet.a4 { width: 210mm; min-height: 297mm; }
+.sheet.a5 { width: 148mm; min-height: 210mm; padding: 8mm 9mm; }
+.sheet.a6 { width: 105mm; min-height: 148mm; padding: 6mm 7mm; }
+.sheet.a3 { width: 297mm; min-height: 420mm; padding: 16mm 18mm; }
+.sheet.land { width: 297mm; min-height: 210mm; }
+.sheet.a5.land { width: 210mm; min-height: 148mm; }
+
+@media screen {
+  body { padding: 8mm 0 20mm; }
+  .sheet { box-shadow: 0 1px 8px rgba(0,0,0,.28); }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .noprint { display: none !important; }
+}
+
+/* ---- masthead --------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.6pt solid #111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.wordmark {
+  font-size: 15pt;
+  font-weight: bold;
+  letter-spacing: 1.6pt;
+  line-height: 1;
+}
+.wordmark.sm { font-size: 11pt; letter-spacing: 1.2pt; }
+.tagline {
+  font-size: 6.6pt;
+  letter-spacing: 1.4pt;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 1.2mm;
+}
+.shop-meta {
+  text-align: right;
+  font-size: 6.8pt;
+  line-height: 1.45;
+  color: #222;
+}
+
+/* ---- document title --------------------------------------------- */
+.doctitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 2.5mm;
+}
+.doctitle h1 {
+  font-size: 10.5pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: bold;
+}
+.doctitle .np {
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+  font-size: 9pt;
+  color: #333;
+}
+.copyflag {
+  font-size: 6.4pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border: .6pt solid #111;
+  padding: .8mm 2mm;
+  font-weight: bold;
+}
+
+/* ---- fields ----------------------------------------------------- */
+.grid { display: flex; gap: 4mm; }
+.grid > * { flex: 1; }
+
+.f {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  margin-bottom: 2.1mm;
+  font-size: 7.6pt;
+}
+.f .lbl {
+  white-space: nowrap;
+  font-size: 6.6pt;
+  letter-spacing: .5pt;
+  text-transform: uppercase;
+  color: #333;
+  padding-bottom: .4mm;
+}
+.f .line {
+  flex: 1;
+  border-bottom: .5pt solid #666;
+  min-height: 3.6mm;
+}
+.f .line.tight { border-bottom: .5pt dotted #999; }
+
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th {
+  font-size: 6.4pt;
+  letter-spacing: .7pt;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: .9pt solid #111;
+  border-top: .9pt solid #111;
+  padding: 1.4mm 1.5mm;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+table.tbl td {
+  border-bottom: .4pt solid #bbb;
+  padding: 1.6mm 1.5mm;
+  vertical-align: top;
+  font-size: 7.8pt;
+}
+table.tbl td.num, table.tbl th.num { text-align: right; }
+table.tbl tr.tall td { height: 7.5mm; }
+.ruled td { border-bottom: .5pt solid #555 !important; }
+
+/* ---- blocks ----------------------------------------------------- */
+.box {
+  border: .7pt solid #111;
+  padding: 2.4mm 3mm;
+  margin-bottom: 2.6mm;
+}
+.box.grey { background: #f4f4f4; }
+.box .boxh {
+  font-size: 6.6pt;
+  letter-spacing: 1.1pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.6mm;
+}
+.section-h {
+  font-size: 7pt;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: .7pt solid #111;
+  padding-bottom: 1mm;
+  margin: 3.4mm 0 2mm;
+}
+.small { font-size: 6.8pt; line-height: 1.45; }
+.xs { font-size: 6.2pt; line-height: 1.4; color: #333; }
+.muted { color: #555; }
+.center { text-align: center; }
+.right { text-align: right; }
+.b { font-weight: bold; }
+.mt0 { margin-top: 0; }
+.mb0 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.accent { color: #0d5c63; }
+
+/* ---- checkbox --------------------------------------------------- */
+.cb {
+  display: inline-block;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: .6pt solid #111;
+  margin-right: 1.2mm;
+  vertical-align: -.35mm;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; font-size: 7.2pt; }
+.checks .c { white-space: nowrap; }
+
+/* ---- signature -------------------------------------------------- */
+.sigs { display: flex; gap: 8mm; margin-top: 4mm; }
+.sig { flex: 1; }
+.sig .rule { border-bottom: .7pt solid #111; height: 9mm; }
+.sig .cap {
+  font-size: 6.2pt;
+  letter-spacing: .8pt;
+  text-transform: uppercase;
+  padding-top: 1mm;
+  color: #333;
+}
+
+/* ---- totals ----------------------------------------------------- */
+.totals { width: 62mm; margin-left: auto; }
+.totals .tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: .4pt solid #ccc;
+  padding: 1.3mm 0;
+  font-size: 7.8pt;
+}
+.totals .tr.grand {
+  border-bottom: 1.4pt double #111;
+  border-top: .9pt solid #111;
+  font-weight: bold;
+  font-size: 9pt;
+  padding-top: 1.8mm;
+}
+
+/* ---- footer ----------------------------------------------------- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 7mm;
+  border-top: .5pt solid #999;
+  padding-top: 1.4mm;
+  font-size: 6pt;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+/* ---- laptop condition diagram ---------------------------------- */
+.diagram { text-align: center; }
+.diagram svg { width: 100%; height: auto; }
+
+/* ---- price board / poster -------------------------------------- */
+.board h1 { font-size: 26pt; letter-spacing: 3pt; margin: 0; }
+.board .sub { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #0d5c63; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #888;
+  padding: 2.1mm 0;
+  font-size: 11pt;
+}
+.price-row .name { flex: 1; }
+.price-row .det { font-size: 8pt; color: #555; }
+.price-row .cost { font-weight: bold; white-space: nowrap; }
+.col2 { column-count: 2; column-gap: 12mm; }
+
+/* ---- labels / stickers ----------------------------------------- */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.tag {
+  width: 58mm;
+  height: 38mm;
+  border: .5pt dashed #777;
+  padding: 2mm 2.5mm;
+  font-size: 6.2pt;
+  line-height: 1.35;
+}
+.tag .tid { font-size: 13pt; font-weight: bold; letter-spacing: 1pt; }
+.seal {
+  width: 44mm;
+  height: 21mm;
+  border: .5pt dashed #777;
+  padding: 1.6mm;
+  font-size: 5.8pt;
+}
+.seal .sealtxt { font-weight: bold; font-size: 6.6pt; letter-spacing: .6pt; }
+
+/* ---- helper note (screen only) --------------------------------- */
+.screen-note {
+  max-width: 190mm;
+  margin: 0 auto 8mm;
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+}
+@media print { .screen-note { display: none; } }
+
+/* ---- board sizes (added for the price list) --------------------- */
+.sheet.board { width: 420mm; min-height: 594mm; padding: 0; }
+.sheet.board .band { background: #111; color: #fff; padding: 6mm 8mm; }
+.sheet.board .band .wordmark { color: #fff; font-size: 30pt; letter-spacing: 3pt; }
+
+</style>
+</head>
+<body>
+
+<p class="screen-note">
+  <b>How to print:</b> A6 on 250–300 gsm card, double-sided, flip on <b>short edge</b>.
+  Each A4 sheet holds 4 cards — your printer or print shop will impose this. Cut lines shown as
+  dashed borders are trim guides only, not printed marks.
+</p>
+
+<!-- ============ FRONT ============ -->
+<section class="sheet a6">
+
+  <div class="masthead" style="padding-bottom:1.4mm;margin-bottom:2mm;">
+    <div>
+      <div class="wordmark sm">SECOND SHIFT</div>
+      <div class="tagline" style="font-size:5.4pt;margin-top:.8mm;">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta" style="font-size:5.6pt;">
+      Kathmandu<br>
+      ☎ <span style="display:inline-block;width:17mm;border-bottom:.4pt solid #888;"></span>
+    </div>
+  </div>
+
+  <div class="doctitle" style="margin-bottom:2mm;">
+    <h1 style="font-size:8.4pt;letter-spacing:1.4pt;">Warranty Card</h1>
+    <div style="font-size:6pt;">Card no. <b>W-</b><span style="display:inline-block;width:13mm;border-bottom:.5pt solid #666;"></span></div>
+  </div>
+
+  <table class="tbl" style="margin-bottom:1.6mm;">
+    <tr>
+      <td style="width:24%;font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Unit ID</td>
+      <td style="width:26%;font-weight:bold;font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #aaa;height:3.4mm;"></span></td>
+      <td style="width:22%;font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Serial no.</td>
+      <td style="font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #aaa;height:3.4mm;"></span></td>
+    </tr>
+    <tr>
+      <td style="font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Machine</td>
+      <td colspan="3" style="font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #aaa;height:3.4mm;"></span></td>
+    </tr>
+    <tr>
+      <td style="font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Invoice no.</td>
+      <td style="font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #aaa;height:3.4mm;"></span></td>
+      <td style="font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Sale date</td>
+      <td style="font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #aaa;height:3.4mm;"></span></td>
+    </tr>
+    <tr>
+      <td style="font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Buyer</td>
+      <td style="font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #aaa;height:3.4mm;"></span></td>
+      <td style="font-size:5.6pt;letter-spacing:.4pt;text-transform:uppercase;color:#333;">Valid until</td>
+      <td style="font-weight:bold;font-size:8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt solid #111;height:3.4mm;"></span></td>
+    </tr>
+  </table>
+
+  <div class="box" style="padding:1.8mm 2.2mm;margin-bottom:1.8mm;">
+    <div class="boxh" style="font-size:6pt;margin-bottom:1.2mm;">Our promise — three months</div>
+    <div style="font-size:6.9pt;line-height:1.42;">
+      <b>1.</b> This machine passed a 31-point test and ran 72 hours before it was listed.<br>
+      <b>2.</b> If it fails on its own, we repair it within <b>7 working days</b>.<br>
+      <b>3.</b> If we cannot repair it, we replace it within <b>15 working days</b>.<br>
+      <b>4.</b> If we cannot replace it, you get a refund less <b>2% per month of use</b>.
+    </div>
+  </div>
+
+  <div style="font-size:5.7pt;line-height:1.4;margin-bottom:1.6mm;">
+    <b>NOT COVERED:</b> drops, cracks, liquid damage, cosmetic wear, software and viruses,
+    battery runtime after 30 days, fan clogging, surge or lightning damage, theft, and data loss.
+    <b>VOID</b> if the serial or seal is altered, or the machine is opened by anyone else,
+    or used for mining or as a server.
+  </div>
+
+  <div class="sigs" style="margin-top:2.5mm;gap:5mm;">
+    <div class="sig"><div class="rule" style="height:7mm;"></div><div class="cap">Buyer signature</div></div>
+    <div class="sig"><div class="rule" style="height:7mm;"></div><div class="cap">For Second Shift</div></div>
+  </div>
+
+  <div class="foot" style="left:7mm;right:7mm;bottom:4.5mm;font-size:5.2pt;">
+    <span>Keep this card. No card and no invoice means no warranty.</span>
+    <span>Warranty follows the machine, not the buyer.</span>
+  </div>
+</section>
+
+<!-- ============ BACK ============ -->
+<section class="sheet a6">
+
+  <div class="doctitle" style="margin-bottom:2mm;">
+    <h1 style="font-size:7.4pt;letter-spacing:1.2pt;">How to make a claim</h1>
+    <div class="np" style="font-size:6pt;">दाबी कसरी गर्ने</div>
+  </div>
+
+  <div style="font-size:6.7pt;line-height:1.45;">
+    <b>1.</b> Call or WhatsApp us on the number below. Tell us the unit ID and what it is doing.<br>
+    <b>2.</b> Bring the machine <b>and this card</b> to the shop. Bring the charger too.<br>
+    <b>3.</b> Back up your files first. We may need to wipe the drive to test it.<br>
+    <b>4.</b> You get a job sheet with a date on it. We call you within 7 working days.
+  </div>
+
+  <div class="section-h" style="font-size:6pt;letter-spacing:1pt;margin:2.2mm 0 1.4mm;">What your warranty covers</div>
+  <table class="tbl">
+    <tr class="ruled">
+      <td style="font-size:6pt;padding:.9mm 0;">Refurbished laptop — whole machine</td>
+      <td class="num b" style="font-size:6pt;padding:.9mm 0;">3 months</td>
+    </tr>
+    <tr class="ruled">
+      <td style="font-size:6pt;padding:.9mm 0;">Parts we supplied and fitted</td>
+      <td class="num b" style="font-size:6pt;padding:.9mm 0;">1–3 months</td>
+    </tr>
+    <tr class="ruled">
+      <td style="font-size:6pt;padding:.9mm 0;">Battery — holds charge only, not hours</td>
+      <td class="num b" style="font-size:6pt;padding:.9mm 0;">1 month</td>
+    </tr>
+    <tr class="ruled">
+      <td style="font-size:6pt;padding:.9mm 0;">Screen panel defects — not cracks</td>
+      <td class="num b" style="font-size:6pt;padding:.9mm 0;">2 weeks</td>
+    </tr>
+  </table>
+
+  <div class="section-h" style="font-size:6pt;letter-spacing:1pt;margin:2.2mm 0 1.4mm;">Report within</div>
+  <div style="font-size:6.4pt;line-height:1.4;">
+    <b>7 days</b> of a fault appearing. A small fault left for a month usually becomes
+    damage we cannot cover.
+  </div>
+
+  <div class="box grey" style="margin-top:2.4mm;padding:1.8mm 2mm;">
+    <div class="boxh" style="font-size:5.6pt;margin-bottom:1mm;">Second Shift</div>
+    <div style="font-size:6.4pt;line-height:1.5;">
+      <span style="display:inline-block;width:100%;border-bottom:.4pt dotted #999;height:3mm;"></span>
+      <span style="display:inline-block;width:100%;border-bottom:.4pt dotted #999;height:3mm;"></span>
+      ☎ <span style="display:inline-block;width:22mm;border-bottom:.4pt solid #666;"></span>
+      &nbsp; PAN <span style="display:inline-block;width:16mm;border-bottom:.4pt solid #666;"></span>
+    </div>
+  </div>
+
+  <div class="foot" style="left:7mm;right:7mm;bottom:4.5mm;font-size:5.2pt;">
+    <span>Terms issued under Nepal's Consumer Protection Act, 2075.</span>
+  </div>
+</section>
+
+</body>
+</html>

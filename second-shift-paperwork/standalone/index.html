@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Shift — The Print Room</title>
+<style>
+/* ============================================================
+   SECOND SHIFT — print stylesheet for all shop paperwork
+   Design rule: black on white only. No ink-heavy fills, so these
+   photocopy and duplicate cleanly onto carbonless (NCR) books.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #dedede;
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---- the sheet -------------------------------------------------- */
+.sheet {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 10mm;
+  padding: 11mm 12mm;
+  overflow: hidden;
+}
+.sheet.a4 { width: 210mm; min-height: 297mm; }
+.sheet.a5 { width: 148mm; min-height: 210mm; padding: 8mm 9mm; }
+.sheet.a6 { width: 105mm; min-height: 148mm; padding: 6mm 7mm; }
+.sheet.a3 { width: 297mm; min-height: 420mm; padding: 16mm 18mm; }
+.sheet.land { width: 297mm; min-height: 210mm; }
+.sheet.a5.land { width: 210mm; min-height: 148mm; }
+
+@media screen {
+  body { padding: 8mm 0 20mm; }
+  .sheet { box-shadow: 0 1px 8px rgba(0,0,0,.28); }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .noprint { display: none !important; }
+}
+
+/* ---- masthead --------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.6pt solid #111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.wordmark {
+  font-size: 15pt;
+  font-weight: bold;
+  letter-spacing: 1.6pt;
+  line-height: 1;
+}
+.wordmark.sm { font-size: 11pt; letter-spacing: 1.2pt; }
+.tagline {
+  font-size: 6.6pt;
+  letter-spacing: 1.4pt;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 1.2mm;
+}
+.shop-meta {
+  text-align: right;
+  font-size: 6.8pt;
+  line-height: 1.45;
+  color: #222;
+}
+
+/* ---- document title --------------------------------------------- */
+.doctitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 2.5mm;
+}
+.doctitle h1 {
+  font-size: 10.5pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: bold;
+}
+.doctitle .np {
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+  font-size: 9pt;
+  color: #333;
+}
+.copyflag {
+  font-size: 6.4pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border: .6pt solid #111;
+  padding: .8mm 2mm;
+  font-weight: bold;
+}
+
+/* ---- fields ----------------------------------------------------- */
+.grid { display: flex; gap: 4mm; }
+.grid > * { flex: 1; }
+
+.f {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  margin-bottom: 2.1mm;
+  font-size: 7.6pt;
+}
+.f .lbl {
+  white-space: nowrap;
+  font-size: 6.6pt;
+  letter-spacing: .5pt;
+  text-transform: uppercase;
+  color: #333;
+  padding-bottom: .4mm;
+}
+.f .line {
+  flex: 1;
+  border-bottom: .5pt solid #666;
+  min-height: 3.6mm;
+}
+.f .line.tight { border-bottom: .5pt dotted #999; }
+
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th {
+  font-size: 6.4pt;
+  letter-spacing: .7pt;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: .9pt solid #111;
+  border-top: .9pt solid #111;
+  padding: 1.4mm 1.5mm;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+table.tbl td {
+  border-bottom: .4pt solid #bbb;
+  padding: 1.6mm 1.5mm;
+  vertical-align: top;
+  font-size: 7.8pt;
+}
+table.tbl td.num, table.tbl th.num { text-align: right; }
+table.tbl tr.tall td { height: 7.5mm; }
+.ruled td { border-bottom: .5pt solid #555 !important; }
+
+/* ---- blocks ----------------------------------------------------- */
+.box {
+  border: .7pt solid #111;
+  padding: 2.4mm 3mm;
+  margin-bottom: 2.6mm;
+}
+.box.grey { background: #f4f4f4; }
+.box .boxh {
+  font-size: 6.6pt;
+  letter-spacing: 1.1pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.6mm;
+}
+.section-h {
+  font-size: 7pt;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: .7pt solid #111;
+  padding-bottom: 1mm;
+  margin: 3.4mm 0 2mm;
+}
+.small { font-size: 6.8pt; line-height: 1.45; }
+.xs { font-size: 6.2pt; line-height: 1.4; color: #333; }
+.muted { color: #555; }
+.center { text-align: center; }
+.right { text-align: right; }
+.b { font-weight: bold; }
+.mt0 { margin-top: 0; }
+.mb0 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.accent { color: #0d5c63; }
+
+/* ---- checkbox --------------------------------------------------- */
+.cb {
+  display: inline-block;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: .6pt solid #111;
+  margin-right: 1.2mm;
+  vertical-align: -.35mm;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; font-size: 7.2pt; }
+.checks .c { white-space: nowrap; }
+
+/* ---- signature -------------------------------------------------- */
+.sigs { display: flex; gap: 8mm; margin-top: 4mm; }
+.sig { flex: 1; }
+.sig .rule { border-bottom: .7pt solid #111; height: 9mm; }
+.sig .cap {
+  font-size: 6.2pt;
+  letter-spacing: .8pt;
+  text-transform: uppercase;
+  padding-top: 1mm;
+  color: #333;
+}
+
+/* ---- totals ----------------------------------------------------- */
+.totals { width: 62mm; margin-left: auto; }
+.totals .tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: .4pt solid #ccc;
+  padding: 1.3mm 0;
+  font-size: 7.8pt;
+}
+.totals .tr.grand {
+  border-bottom: 1.4pt double #111;
+  border-top: .9pt solid #111;
+  font-weight: bold;
+  font-size: 9pt;
+  padding-top: 1.8mm;
+}
+
+/* ---- footer ----------------------------------------------------- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 7mm;
+  border-top: .5pt solid #999;
+  padding-top: 1.4mm;
+  font-size: 6pt;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+/* ---- laptop condition diagram ---------------------------------- */
+.diagram { text-align: center; }
+.diagram svg { width: 100%; height: auto; }
+
+/* ---- price board / poster -------------------------------------- */
+.board h1 { font-size: 26pt; letter-spacing: 3pt; margin: 0; }
+.board .sub { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #0d5c63; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #888;
+  padding: 2.1mm 0;
+  font-size: 11pt;
+}
+.price-row .name { flex: 1; }
+.price-row .det { font-size: 8pt; color: #555; }
+.price-row .cost { font-weight: bold; white-space: nowrap; }
+.col2 { column-count: 2; column-gap: 12mm; }
+
+/* ---- labels / stickers ----------------------------------------- */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.tag {
+  width: 58mm;
+  height: 38mm;
+  border: .5pt dashed #777;
+  padding: 2mm 2.5mm;
+  font-size: 6.2pt;
+  line-height: 1.35;
+}
+.tag .tid { font-size: 13pt; font-weight: bold; letter-spacing: 1pt; }
+.seal {
+  width: 44mm;
+  height: 21mm;
+  border: .5pt dashed #777;
+  padding: 1.6mm;
+  font-size: 5.8pt;
+}
+.seal .sealtxt { font-weight: bold; font-size: 6.6pt; letter-spacing: .6pt; }
+
+/* ---- helper note (screen only) --------------------------------- */
+.screen-note {
+  max-width: 190mm;
+  margin: 0 auto 8mm;
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+}
+@media print { .screen-note { display: none; } }
+
+/* ---- board sizes (added for the price list) --------------------- */
+.sheet.board { width: 420mm; min-height: 594mm; padding: 0; }
+.sheet.board .band { background: #111; color: #fff; padding: 6mm 8mm; }
+.sheet.board .band .wordmark { color: #fff; font-size: 30pt; letter-spacing: 3pt; }
+
+</style>
+<style>
+  body { background: #ececec; font-size: 10pt; }
+  .wrap { max-width: 230mm; margin: 0 auto; padding: 14mm 8mm 24mm; }
+  .hero { background: #111; color: #fff; padding: 9mm 10mm; margin-bottom: 9mm; }
+  .hero .wm { font-size: 27pt; font-weight: bold; letter-spacing: 3pt; line-height: 1; }
+  .hero .tg { font-size: 8.5pt; letter-spacing: 4pt; color: #ccc; margin-top: 2.5mm; }
+  .hero p { font-size: 10.5pt; line-height: 1.6; color: #e6e6e6; margin: 5mm 0 0; }
+  h2 { font-size: 9pt; letter-spacing: 2.5pt; text-transform: uppercase; border-bottom: 1.2pt solid #111; padding-bottom: 1.6mm; margin: 10mm 0 4mm; }
+  .card { background: #fff; padding: 5mm 6mm; margin-bottom: 3mm; display: flex; gap: 6mm; align-items: flex-start; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  .card .no { flex: 0 0 10mm; font-size: 16pt; font-weight: bold; color: #bbb; line-height: 1; }
+  .card .body { flex: 1; }
+  .card .name { font-size: 13pt; font-weight: bold; margin-bottom: 1.5mm; }
+  .card .name a { color: #111; text-decoration: none; border-bottom: 1.5pt solid #0d5c63; }
+  .card .name a:hover { color: #0d5c63; }
+  .card .meta { font-size: 8pt; letter-spacing: .8pt; text-transform: uppercase; color: #0d5c63; margin-bottom: 2mm; }
+  .card .desc { font-size: 9pt; line-height: 1.55; color: #222; }
+  .card .qty { flex: 0 0 34mm; font-size: 8.2pt; line-height: 1.5; color: #333; border-left: .5pt solid #ccc; padding-left: 5mm; }
+  .card .qty b { display: block; font-size: 7pt; letter-spacing: 1pt; text-transform: uppercase; color: #777; margin-bottom: 1mm; }
+  .must { border-left: 4pt solid #0d5c63; }
+  table.spec { width: 100%; border-collapse: collapse; background: #fff; }
+  table.spec td { border-bottom: .4pt solid #ddd; padding: 2.5mm 4mm; font-size: 9pt; vertical-align: top; }
+  table.spec td:first-child { font-weight: bold; width: 42mm; }
+  .note { background: #fff; border-left: 4pt solid #111; padding: 5mm 6mm; font-size: 9.2pt; line-height: 1.65; }
+  ol { margin: 0; padding-left: 5mm; }
+  ol li { font-size: 9.2pt; line-height: 1.65; margin-bottom: 2mm; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="wm">SECOND SHIFT</div>
+    <div class="tg">REPAIR · RESTORE · RESELL</div>
+    <p><b>The print room.</b> Twelve pieces of paper that run the shop. Open any one, press
+    <b>Ctrl/Cmd + P</b>, and print. Everything is black on white so it photocopies and duplicates
+    onto carbonless books without turning into grey mush.</p>
+  </div>
+
+  <div class="note">
+    <b>Read this first.</b> Take only three of these to a lawyer: the <b>warranty card</b>,
+    the <b>intake slip</b> and the <b>invoice</b>. Everything else is shop practice, and you can
+    change it without asking anyone. The three legal ones are marked below.
+  </div>
+
+  <h2>Documents that go to a customer</h2>
+
+  <div class="card must">
+    <div class="no">01</div>
+    <div class="body">
+      <div class="name"><a href="01-warranty-card.html">Warranty Card</a></div>
+      <div class="meta">A6 · double-sided · 300 gsm card</div>
+      <div class="desc">Front: the machine, the dates, the three-month promise, what is excluded.
+      Back: how to claim, the four warranty periods, your contact details. Numbered W-001 upward and
+      logged in the Warranty Register.</div>
+    </div>
+    <div class="qty"><b>Print</b>200 to start, in batches of 50. Cards get lost — always keep a blank stack at the counter.</div>
+  </div>
+
+  <div class="card must">
+    <div class="no">02</div>
+    <div class="body">
+      <div class="name"><a href="02-invoices.html">Sale Invoice &amp; Service Invoice</a></div>
+      <div class="meta">A5 · 2-part NCR · two documents in one file</div>
+      <div class="desc">The sale invoice carries the unit ID, serial, warranty reference, VAT block and
+      payment method. The service invoice carries parts, labour, diagnostics and the collection signature.
+      Both have the VAT fields shaded for when you register — remove the shading once your details are real.</div>
+    </div>
+    <div class="qty"><b>Print</b>One 2-part book of each, 100 sets. White copy to the customer, coloured stays in the file.</div>
+  </div>
+
+  <div class="card must">
+    <div class="no">03</div>
+    <div class="body">
+      <div class="name"><a href="03-intake-slip.html">Device Intake Slip</a></div>
+      <div class="meta">A5 · 2-part NCR · the most important form in the shop</div>
+      <div class="desc">Condition diagram, existing-damage marks, what accessories were left, what the
+      customer says is wrong, and six numbered terms they sign. This is what ends the
+      "it was already cracked" argument before it starts.</div>
+    </div>
+    <div class="qty"><b>Print</b>200 sets. One per device, every time — including repairs for friends.</div>
+  </div>
+
+  <div class="card must">
+    <div class="no">04</div>
+    <div class="body">
+      <div class="name"><a href="04-seller-purchase-form.html">Purchase Form</a></div>
+      <div class="meta">A5 · single part · your theft defence</div>
+      <div class="desc">Seller's ID, photo, the device, the tests you actually performed, the price paid
+      as a percentage of resale, and the seller's declaration of ownership. A seller who refuses any of
+      this is telling you something.</div>
+    </div>
+    <div class="qty"><b>Print</b>150. One per laptop you buy — never once, ever, on trust.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">05</div>
+    <div class="body">
+      <div class="name"><a href="05-job-sheet-handover.html">Job Sheet &amp; Handover Checklist</a></div>
+      <div class="meta">A5 · two documents · internal + customer-facing</div>
+      <div class="desc">The job sheet follows the laptop across the bench: diagnosis, quotation approval,
+      parts fitted, time on bench, money. The handover sheet is the five minutes before the customer leaves,
+      where warranty disputes are won.</div>
+    </div>
+    <div class="qty"><b>Print</b>100 job sheets, 100 handover sheets. Photograph the job sheet for WhatsApp updates.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">06</div>
+    <div class="body">
+      <div class="name"><a href="06-repair-authorisation.html">Quotation &amp; Authorisation</a></div>
+      <div class="meta">A5 · single part</div>
+      <div class="desc">For the moment the price changes. Itemised quote, time estimate, what happens if
+      it cannot be fixed, and a three-way decision box: go ahead, decline, or second opinion. One signature
+      kills the most common repair dispute in the city.</div>
+    </div>
+    <div class="qty"><b>Print</b>100. Also send as a photo on WhatsApp, then staple the screenshot.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">07</div>
+    <div class="body">
+      <div class="name"><a href="07-warranty-claim.html">Warranty Claim &amp; Refusal Note</a></div>
+      <div class="meta">A5 · two documents</div>
+      <div class="desc">Claim form: identify the sale, the fault, the inspection findings, the remedy chosen
+      in ladder order. Refusal note: a courteous, clause-by-clause letter for the claims you turn down —
+      which is exactly when a shop needs paper most.</div>
+    </div>
+    <div class="qty"><b>Print</b>40 claim forms, 10 refusal notes. A refusal you never expected to write is the one that saves you.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">08</div>
+    <div class="body">
+      <div class="name"><a href="08-data-wipe-certificate.html">Data Wipe &amp; Release Certificate</a></div>
+      <div class="meta">A5 · single part · internal record</div>
+      <div class="desc">Drive, method (Secure Erase / overwrite / crypto-erase / destruction), and the
+      verification ticks that make the wipe a fact rather than a claim. Also records the things you never
+      do with a customer's files.</div>
+    </div>
+    <div class="qty"><b>Print</b>50. Keep every one for three years. Never give it to a customer.</div>
+  </div>
+
+  <h2>Documents for the walls and the shelf</h2>
+
+  <div class="card">
+    <div class="no">09</div>
+    <div class="body">
+      <div class="name"><a href="09-unit-label-burnin.html">Unit Labels &amp; 72-Hour Burn-In Sheet</a></div>
+      <div class="meta">A4 · 9 labels per sheet + burn-in record</div>
+      <div class="desc">SS-001 upward, with serial, model, in/out dates, stuck to the base of every laptop.
+      The burn-in sheet logs six checks across 72 hours — the evidence that the rule actually happened,
+      which is what you want in your hand when a customer claims a fault in week two.</div>
+    </div>
+    <div class="qty"><b>Print</b>On adhesive label stock if you can get it; otherwise plain paper and tape. 50 burn-in sheets.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">10</div>
+    <div class="body">
+      <div class="name"><a href="10-price-board.html">Price List Board &amp; Counter Card</a></div>
+      <div class="meta">A2 board + A5 card</div>
+      <div class="desc">Published starting prices for every common repair, the AMC rate, the three promises,
+      and the second-hand warranty in plain words. Displaying a price list is expected of you under the
+      Consumer Protection Act — and it ends haggling before it begins.</div>
+    </div>
+    <div class="qty"><b>Print</b>One A2 for the wall or shutter, laminated. Ten A5 cards — counter, Facebook, WhatsApp status.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">11</div>
+    <div class="body">
+      <div class="name"><a href="11-counter-poster.html">Counter Posters</a></div>
+      <div class="meta">A3 · two posters</div>
+      <div class="desc">"Every laptop we sell is opened and tested on 31 points" — the full list, on the wall
+      beside the bench where customers can watch you work. And "Your files are not our business" — the
+      data promise, at the counter where they hand the machine over.</div>
+    </div>
+    <div class="qty"><b>Print</b>Two each, laminated. Frame them — a laminated poster looks permanent.</div>
+  </div>
+
+  <div class="card">
+    <div class="no">12</div>
+    <div class="body">
+      <div class="name"><a href="12-buying-guide.html">"Selling Us Your Laptop" Flyer</a></div>
+      <div class="meta">A4 · leaflet</div>
+      <div class="desc">The cheapest stock-acquisition tool you own. Five steps, what decides the price,
+      what you will not buy and why, and the 40–50% buy-back promise. Every laptop it brings in is margin.</div>
+    </div>
+    <div class="qty"><b>Print</b>500. College noticeboards, offices, and anyone who mentions a slow laptop.</div>
+  </div>
+
+  <h2>How to print any of these</h2>
+  <table class="spec">
+    <tr><td>Paper</td><td>Plain 80 gsm for internal forms. 2-part NCR (carbonless) for intake slips, invoices and handovers — a print shop in New Road will make these into books with a carbonless pad and a serial number.</td></tr>
+    <tr><td>Card</td><td>Warranty cards on 250–300 gsm, matt. Gloss looks cheap and fingerprints badly.</td></tr>
+    <tr><td>Margins</td><td>Set margins to <b>None</b> and enable <b>Background graphics</b> in the print dialog, or the shading and rules disappear.</td></tr>
+    <tr><td>Scale</td><td>A4 documents at 100%. A5 and A6 are already sized on the page — tell the print shop the finished size, not the sheet size.</td></tr>
+    <tr><td>Numbering</td><td>Ask the printer for consecutive serial numbers on the intake slips and invoices. Pre-numbered books are harder to lose and impossible to backdate.</td></tr>
+    <tr><td>Placeholders</td><td>Every <b>[bracket]</b> is yours to fill: shop address, phone, PAN, VAT number, ward. Find and replace them before the first print run.</td></tr>
+  </table>
+
+  <h2>What to do in the first week</h2>
+  <ol>
+    <li><b>Fill the placeholders.</b> Address, phone, PAN. If VAT applies to you, put the number in now — printing 200 invoices with a blank VAT field is an expensive lesson.</li>
+    <li><b>Get the three legal ones reviewed.</b> Warranty card, intake slip, invoice. An hour of a Nepali lawyer's time, once.</li>
+    <li><b>Order the books.</b> One 2-part intake book, one 2-part invoice book, one job-sheet pad.</li>
+    <li><b>Number everything from one series.</b> Invoices, intake slips, warranty cards, purchase forms — each with its own prefix and its own book, recorded in the workbook.</li>
+    <li><b>Hang the two posters and the price board</b> before you hang the signboard. The paper tells customers you are a real shop; the signboard only tells them you exist.</li>
+  </ol>
+
+  <div style="text-align:center;margin-top:14mm;font-size:7.5pt;letter-spacing:1.5pt;color:#888;text-transform:uppercase;">
+    Second Shift · Repair · Restore · Resell · Kathmandu
+  </div>
+
+</div>
+</body>
+</html>

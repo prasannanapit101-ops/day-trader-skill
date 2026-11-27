@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Shift — Device Intake Slip (A5, 2-part)</title>
+<style>
+/* ============================================================
+   SECOND SHIFT — print stylesheet for all shop paperwork
+   Design rule: black on white only. No ink-heavy fills, so these
+   photocopy and duplicate cleanly onto carbonless (NCR) books.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #dedede;
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---- the sheet -------------------------------------------------- */
+.sheet {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 10mm;
+  padding: 11mm 12mm;
+  overflow: hidden;
+}
+.sheet.a4 { width: 210mm; min-height: 297mm; }
+.sheet.a5 { width: 148mm; min-height: 210mm; padding: 8mm 9mm; }
+.sheet.a6 { width: 105mm; min-height: 148mm; padding: 6mm 7mm; }
+.sheet.a3 { width: 297mm; min-height: 420mm; padding: 16mm 18mm; }
+.sheet.land { width: 297mm; min-height: 210mm; }
+.sheet.a5.land { width: 210mm; min-height: 148mm; }
+
+@media screen {
+  body { padding: 8mm 0 20mm; }
+  .sheet { box-shadow: 0 1px 8px rgba(0,0,0,.28); }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .noprint { display: none !important; }
+}
+
+/* ---- masthead --------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.6pt solid #111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.wordmark {
+  font-size: 15pt;
+  font-weight: bold;
+  letter-spacing: 1.6pt;
+  line-height: 1;
+}
+.wordmark.sm { font-size: 11pt; letter-spacing: 1.2pt; }
+.tagline {
+  font-size: 6.6pt;
+  letter-spacing: 1.4pt;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 1.2mm;
+}
+.shop-meta {
+  text-align: right;
+  font-size: 6.8pt;
+  line-height: 1.45;
+  color: #222;
+}
+
+/* ---- document title --------------------------------------------- */
+.doctitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 2.5mm;
+}
+.doctitle h1 {
+  font-size: 10.5pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: bold;
+}
+.doctitle .np {
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+  font-size: 9pt;
+  color: #333;
+}
+.copyflag {
+  font-size: 6.4pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border: .6pt solid #111;
+  padding: .8mm 2mm;
+  font-weight: bold;
+}
+
+/* ---- fields ----------------------------------------------------- */
+.grid { display: flex; gap: 4mm; }
+.grid > * { flex: 1; }
+
+.f {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  margin-bottom: 2.1mm;
+  font-size: 7.6pt;
+}
+.f .lbl {
+  white-space: nowrap;
+  font-size: 6.6pt;
+  letter-spacing: .5pt;
+  text-transform: uppercase;
+  color: #333;
+  padding-bottom: .4mm;
+}
+.f .line {
+  flex: 1;
+  border-bottom: .5pt solid #666;
+  min-height: 3.6mm;
+}
+.f .line.tight { border-bottom: .5pt dotted #999; }
+
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th {
+  font-size: 6.4pt;
+  letter-spacing: .7pt;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: .9pt solid #111;
+  border-top: .9pt solid #111;
+  padding: 1.4mm 1.5mm;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+table.tbl td {
+  border-bottom: .4pt solid #bbb;
+  padding: 1.6mm 1.5mm;
+  vertical-align: top;
+  font-size: 7.8pt;
+}
+table.tbl td.num, table.tbl th.num { text-align: right; }
+table.tbl tr.tall td { height: 7.5mm; }
+.ruled td { border-bottom: .5pt solid #555 !important; }
+
+/* ---- blocks ----------------------------------------------------- */
+.box {
+  border: .7pt solid #111;
+  padding: 2.4mm 3mm;
+  margin-bottom: 2.6mm;
+}
+.box.grey { background: #f4f4f4; }
+.box .boxh {
+  font-size: 6.6pt;
+  letter-spacing: 1.1pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.6mm;
+}
+.section-h {
+  font-size: 7pt;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: .7pt solid #111;
+  padding-bottom: 1mm;
+  margin: 3.4mm 0 2mm;
+}
+.small { font-size: 6.8pt; line-height: 1.45; }
+.xs { font-size: 6.2pt; line-height: 1.4; color: #333; }
+.muted { color: #555; }
+.center { text-align: center; }
+.right { text-align: right; }
+.b { font-weight: bold; }
+.mt0 { margin-top: 0; }
+.mb0 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.accent { color: #0d5c63; }
+
+/* ---- checkbox --------------------------------------------------- */
+.cb {
+  display: inline-block;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: .6pt solid #111;
+  margin-right: 1.2mm;
+  vertical-align: -.35mm;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; font-size: 7.2pt; }
+.checks .c { white-space: nowrap; }
+
+/* ---- signature -------------------------------------------------- */
+.sigs { display: flex; gap: 8mm; margin-top: 4mm; }
+.sig { flex: 1; }
+.sig .rule { border-bottom: .7pt solid #111; height: 9mm; }
+.sig .cap {
+  font-size: 6.2pt;
+  letter-spacing: .8pt;
+  text-transform: uppercase;
+  padding-top: 1mm;
+  color: #333;
+}
+
+/* ---- totals ----------------------------------------------------- */
+.totals { width: 62mm; margin-left: auto; }
+.totals .tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: .4pt solid #ccc;
+  padding: 1.3mm 0;
+  font-size: 7.8pt;
+}
+.totals .tr.grand {
+  border-bottom: 1.4pt double #111;
+  border-top: .9pt solid #111;
+  font-weight: bold;
+  font-size: 9pt;
+  padding-top: 1.8mm;
+}
+
+/* ---- footer ----------------------------------------------------- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 7mm;
+  border-top: .5pt solid #999;
+  padding-top: 1.4mm;
+  font-size: 6pt;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+/* ---- laptop condition diagram ---------------------------------- */
+.diagram { text-align: center; }
+.diagram svg { width: 100%; height: auto; }
+
+/* ---- price board / poster -------------------------------------- */
+.board h1 { font-size: 26pt; letter-spacing: 3pt; margin: 0; }
+.board .sub { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #0d5c63; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #888;
+  padding: 2.1mm 0;
+  font-size: 11pt;
+}
+.price-row .name { flex: 1; }
+.price-row .det { font-size: 8pt; color: #555; }
+.price-row .cost { font-weight: bold; white-space: nowrap; }
+.col2 { column-count: 2; column-gap: 12mm; }
+
+/* ---- labels / stickers ----------------------------------------- */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.tag {
+  width: 58mm;
+  height: 38mm;
+  border: .5pt dashed #777;
+  padding: 2mm 2.5mm;
+  font-size: 6.2pt;
+  line-height: 1.35;
+}
+.tag .tid { font-size: 13pt; font-weight: bold; letter-spacing: 1pt; }
+.seal {
+  width: 44mm;
+  height: 21mm;
+  border: .5pt dashed #777;
+  padding: 1.6mm;
+  font-size: 5.8pt;
+}
+.seal .sealtxt { font-weight: bold; font-size: 6.6pt; letter-spacing: .6pt; }
+
+/* ---- helper note (screen only) --------------------------------- */
+.screen-note {
+  max-width: 190mm;
+  margin: 0 auto 8mm;
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+}
+@media print { .screen-note { display: none; } }
+
+/* ---- board sizes (added for the price list) --------------------- */
+.sheet.board { width: 420mm; min-height: 594mm; padding: 0; }
+.sheet.board .band { background: #111; color: #fff; padding: 6mm 8mm; }
+.sheet.board .band .wordmark { color: #fff; font-size: 30pt; letter-spacing: 3pt; }
+
+</style>
+</head>
+<body>
+
+<p class="screen-note">
+  <b>The single most important piece of paper in the shop.</b> Two-part NCR, A5.
+  The customer signs it; you keep the signed copy and they take the other.
+  It exists to answer one question a month later: <i>"it was already cracked when I brought it in."</i>
+  Fill in the <b>existing damage diagram</b> every single time, even when the machine looks perfect —
+  write "none" rather than leaving it blank.
+</p>
+
+<section class="sheet a5">
+
+  <div class="masthead">
+    <div>
+      <div class="wordmark">SECOND SHIFT</div>
+      <div class="tagline">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta">
+      [Shop address], Kathmandu · ☎ [98XXXXXXXX]<br>
+      <b>Part 1 — office copy &nbsp;|&nbsp; Part 2 — customer copy</b>
+    </div>
+  </div>
+
+  <div class="doctitle">
+    <h1>Device Intake Slip</h1>
+    <div class="np">उपकरण बुझाएको रसिद</div>
+  </div>
+
+  <div class="grid" style="margin-bottom:2.5mm;">
+    <div>
+      <div class="f"><span class="lbl">Job no.</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Date in (AD)</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Date (BS)</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Time in</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Customer</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Phone</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Alt. contact</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">ID seen</span><span class="line"></span><span class="lbl" style="padding-left:2mm;">No.</span><span class="line" style="flex:.6;"></span></div>
+    </div>
+  </div>
+
+  <div class="section-h" style="margin-top:2mm;">1 · The machine</div>
+  <div class="grid" style="margin-bottom:1.5mm;">
+    <div>
+      <div class="f"><span class="lbl">Brand / model</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Serial no.</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">CPU / RAM / storage</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Accessories left</span><span class="line"></span></div>
+    </div>
+  </div>
+  <div class="checks" style="margin-bottom:2mm;">
+    <span class="c"><span class="cb"></span>Charger</span>
+    <span class="c"><span class="cb"></span>Bag</span>
+    <span class="c"><span class="cb"></span>Mouse</span>
+    <span class="c"><span class="cb"></span>Dongle / adapter</span>
+    <span class="c"><span class="cb"></span>External drive</span>
+    <span class="c"><span class="cb"></span>Nothing else</span>
+  </div>
+
+  <div class="section-h" style="margin-top:1.5mm;">2 · Fault reported by the customer</div>
+  <div class="box" style="min-height:13mm;margin-bottom:1.5mm;">
+    <div style="height:9mm;"></div>
+  </div>
+  <div class="checks" style="font-size:6.8pt;">
+    <span class="c"><span class="cb"></span>No power</span>
+    <span class="c"><span class="cb"></span>No display</span>
+    <span class="c"><span class="cb"></span>Slow / hangs</span>
+    <span class="c"><span class="cb"></span>Overheating</span>
+    <span class="c"><span class="cb"></span>Keyboard</span>
+    <span class="c"><span class="cb"></span>Screen damage</span>
+    <span class="c"><span class="cb"></span>Charging</span>
+    <span class="c"><span class="cb"></span>Liquid</span>
+    <span class="c"><span class="cb"></span>Wi-Fi</span>
+    <span class="c"><span class="cb"></span>Software</span>
+    <span class="c"><span class="cb"></span>Other</span>
+  </div>
+
+  <div class="section-h" style="margin-top:2mm;">3 · Condition at intake — mark it, do not describe it</div>
+  <div style="display:flex;gap:4mm;align-items:flex-start;">
+    <div class="diagram" style="width:62mm;">
+      <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+        <rect x="8" y="8" width="184" height="104" rx="4" fill="none" stroke="#111" stroke-width="1.4"/>
+        <rect x="22" y="22" width="156" height="76" rx="2" fill="none" stroke="#555" stroke-width=".8" stroke-dasharray="3 2"/>
+        <text x="100" y="66" font-size="9" text-anchor="middle" fill="#888" font-family="Helvetica">LID / TOP</text>
+        <circle cx="16" cy="60" r="3" fill="#111"/><circle cx="184" cy="60" r="3" fill="#111"/>
+        <rect x="8" y="118" width="184" height="14" rx="3" fill="none" stroke="#111" stroke-width="1.2"/>
+        <text x="100" y="128" font-size="7" text-anchor="middle" fill="#666" font-family="Helvetica">BASE · KEYBOARD SIDE</text>
+        <text x="100" y="4" font-size="6" text-anchor="middle" fill="#666" font-family="Helvetica">FRONT</text>
+      </svg>
+      <div class="xs" style="margin-top:1mm;">Circle the area. Mark each fault: <b>D</b> dent, <b>S</b> scratch, <b>C</b> crack, <b>P</b> pressure mark, <b>W</b> liquid stain.</div>
+    </div>
+    <div style="flex:1;">
+      <div class="checks" style="font-size:6.6pt;flex-direction:column;gap:1.1mm;">
+        <span class="c"><span class="cb"></span>Hinges firm / <span class="cb"></span>loose</span>
+        <span class="c"><span class="cb"></span>Screen: original / replaced</span>
+        <span class="c"><span class="cb"></span>Dead pixels seen: ____</span>
+        <span class="c"><span class="cb"></span>Battery present / missing</span>
+        <span class="c"><span class="cb"></span>Drive present / missing</span>
+        <span class="c"><span class="cb"></span>Screws complete / missing</span>
+        <span class="c"><span class="cb"></span>Warranty seal: intact / broken</span>
+        <span class="c"><span class="cb"></span>Previous repair by others</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-h" style="margin-top:2mm;">4 · Powers on?</div>
+  <div class="checks" style="margin-bottom:1.5mm;">
+    <span class="c"><span class="cb"></span>Boots to OS</span>
+    <span class="c"><span class="cb"></span>Boots to BIOS only</span>
+    <span class="c"><span class="cb"></span>No power at all</span>
+    <span class="c"><span class="cb"></span>Not tested — customer refused</span>
+  </div>
+
+  <div class="section-h" style="margin-top:1.5mm;">5 · Terms the customer agrees to by signing</div>
+  <div class="xs" style="line-height:1.5;">
+    <b>1.</b> A diagnostic fee of <b>NPR 500</b> applies, waived if the repair proceeds.
+    A quotation is given before any paid work; work beyond the quotation needs fresh approval.<br>
+    <b>2.</b> <b>Back up your data before handing the device in.</b> We are not responsible for data loss of any kind.
+    We may wipe the drive to test it.<br>
+    <b>3.</b> We are not responsible for faults not listed above, or for faults that develop in components
+    already marked as damaged at intake.<br>
+    <b>4.</b> Devices must be collected within <b>60 days</b> of being notified as ready. After written notice,
+    uncollected devices may be sold to recover costs.<br>
+    <b>5.</b> The device is insured while in our custody and stored locked, separately from stock.<br>
+    <b>6.</b> Our repair warranty is <b>1–3 months</b> on parts we supplied and on our labour, as stated on the invoice.
+  </div>
+
+  <div class="sigs" style="margin-top:3mm;gap:7mm;">
+    <div class="sig"><div class="rule" style="height:9mm;"></div><div class="cap">Customer signature · date · time</div></div>
+    <div class="sig"><div class="rule" style="height:9mm;"></div><div class="cap">Received by (Second Shift)</div></div>
+  </div>
+
+  <div class="foot">
+    <span>Photographs taken at intake: ☐ front ☐ back ☐ lid ☐ base ☐ screen on ☐ serial</span>
+    <span>Job no. ________</span>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Shift — Counter Posters ("how we test" &amp; data promise)</title>
+<style>
+/* ============================================================
+   SECOND SHIFT — print stylesheet for all shop paperwork
+   Design rule: black on white only. No ink-heavy fills, so these
+   photocopy and duplicate cleanly onto carbonless (NCR) books.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #dedede;
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---- the sheet -------------------------------------------------- */
+.sheet {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 10mm;
+  padding: 11mm 12mm;
+  overflow: hidden;
+}
+.sheet.a4 { width: 210mm; min-height: 297mm; }
+.sheet.a5 { width: 148mm; min-height: 210mm; padding: 8mm 9mm; }
+.sheet.a6 { width: 105mm; min-height: 148mm; padding: 6mm 7mm; }
+.sheet.a3 { width: 297mm; min-height: 420mm; padding: 16mm 18mm; }
+.sheet.land { width: 297mm; min-height: 210mm; }
+.sheet.a5.land { width: 210mm; min-height: 148mm; }
+
+@media screen {
+  body { padding: 8mm 0 20mm; }
+  .sheet { box-shadow: 0 1px 8px rgba(0,0,0,.28); }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .noprint { display: none !important; }
+}
+
+/* ---- masthead --------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.6pt solid #111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.wordmark {
+  font-size: 15pt;
+  font-weight: bold;
+  letter-spacing: 1.6pt;
+  line-height: 1;
+}
+.wordmark.sm { font-size: 11pt; letter-spacing: 1.2pt; }
+.tagline {
+  font-size: 6.6pt;
+  letter-spacing: 1.4pt;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 1.2mm;
+}
+.shop-meta {
+  text-align: right;
+  font-size: 6.8pt;
+  line-height: 1.45;
+  color: #222;
+}
+
+/* ---- document title --------------------------------------------- */
+.doctitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 2.5mm;
+}
+.doctitle h1 {
+  font-size: 10.5pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: bold;
+}
+.doctitle .np {
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+  font-size: 9pt;
+  color: #333;
+}
+.copyflag {
+  font-size: 6.4pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border: .6pt solid #111;
+  padding: .8mm 2mm;
+  font-weight: bold;
+}
+
+/* ---- fields ----------------------------------------------------- */
+.grid { display: flex; gap: 4mm; }
+.grid > * { flex: 1; }
+
+.f {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  margin-bottom: 2.1mm;
+  font-size: 7.6pt;
+}
+.f .lbl {
+  white-space: nowrap;
+  font-size: 6.6pt;
+  letter-spacing: .5pt;
+  text-transform: uppercase;
+  color: #333;
+  padding-bottom: .4mm;
+}
+.f .line {
+  flex: 1;
+  border-bottom: .5pt solid #666;
+  min-height: 3.6mm;
+}
+.f .line.tight { border-bottom: .5pt dotted #999; }
+
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th {
+  font-size: 6.4pt;
+  letter-spacing: .7pt;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: .9pt solid #111;
+  border-top: .9pt solid #111;
+  padding: 1.4mm 1.5mm;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+table.tbl td {
+  border-bottom: .4pt solid #bbb;
+  padding: 1.6mm 1.5mm;
+  vertical-align: top;
+  font-size: 7.8pt;
+}
+table.tbl td.num, table.tbl th.num { text-align: right; }
+table.tbl tr.tall td { height: 7.5mm; }
+.ruled td { border-bottom: .5pt solid #555 !important; }
+
+/* ---- blocks ----------------------------------------------------- */
+.box {
+  border: .7pt solid #111;
+  padding: 2.4mm 3mm;
+  margin-bottom: 2.6mm;
+}
+.box.grey { background: #f4f4f4; }
+.box .boxh {
+  font-size: 6.6pt;
+  letter-spacing: 1.1pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.6mm;
+}
+.section-h {
+  font-size: 7pt;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: .7pt solid #111;
+  padding-bottom: 1mm;
+  margin: 3.4mm 0 2mm;
+}
+.small { font-size: 6.8pt; line-height: 1.45; }
+.xs { font-size: 6.2pt; line-height: 1.4; color: #333; }
+.muted { color: #555; }
+.center { text-align: center; }
+.right { text-align: right; }
+.b { font-weight: bold; }
+.mt0 { margin-top: 0; }
+.mb0 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.accent { color: #0d5c63; }
+
+/* ---- checkbox --------------------------------------------------- */
+.cb {
+  display: inline-block;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: .6pt solid #111;
+  margin-right: 1.2mm;
+  vertical-align: -.35mm;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; font-size: 7.2pt; }
+.checks .c { white-space: nowrap; }
+
+/* ---- signature -------------------------------------------------- */
+.sigs { display: flex; gap: 8mm; margin-top: 4mm; }
+.sig { flex: 1; }
+.sig .rule { border-bottom: .7pt solid #111; height: 9mm; }
+.sig .cap {
+  font-size: 6.2pt;
+  letter-spacing: .8pt;
+  text-transform: uppercase;
+  padding-top: 1mm;
+  color: #333;
+}
+
+/* ---- totals ----------------------------------------------------- */
+.totals { width: 62mm; margin-left: auto; }
+.totals .tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: .4pt solid #ccc;
+  padding: 1.3mm 0;
+  font-size: 7.8pt;
+}
+.totals .tr.grand {
+  border-bottom: 1.4pt double #111;
+  border-top: .9pt solid #111;
+  font-weight: bold;
+  font-size: 9pt;
+  padding-top: 1.8mm;
+}
+
+/* ---- footer ----------------------------------------------------- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 7mm;
+  border-top: .5pt solid #999;
+  padding-top: 1.4mm;
+  font-size: 6pt;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+/* ---- laptop condition diagram ---------------------------------- */
+.diagram { text-align: center; }
+.diagram svg { width: 100%; height: auto; }
+
+/* ---- price board / poster -------------------------------------- */
+.board h1 { font-size: 26pt; letter-spacing: 3pt; margin: 0; }
+.board .sub { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #0d5c63; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #888;
+  padding: 2.1mm 0;
+  font-size: 11pt;
+}
+.price-row .name { flex: 1; }
+.price-row .det { font-size: 8pt; color: #555; }
+.price-row .cost { font-weight: bold; white-space: nowrap; }
+.col2 { column-count: 2; column-gap: 12mm; }
+
+/* ---- labels / stickers ----------------------------------------- */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.tag {
+  width: 58mm;
+  height: 38mm;
+  border: .5pt dashed #777;
+  padding: 2mm 2.5mm;
+  font-size: 6.2pt;
+  line-height: 1.35;
+}
+.tag .tid { font-size: 13pt; font-weight: bold; letter-spacing: 1pt; }
+.seal {
+  width: 44mm;
+  height: 21mm;
+  border: .5pt dashed #777;
+  padding: 1.6mm;
+  font-size: 5.8pt;
+}
+.seal .sealtxt { font-weight: bold; font-size: 6.6pt; letter-spacing: .6pt; }
+
+/* ---- helper note (screen only) --------------------------------- */
+.screen-note {
+  max-width: 190mm;
+  margin: 0 auto 8mm;
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+}
+@media print { .screen-note { display: none; } }
+
+/* ---- board sizes (added for the price list) --------------------- */
+.sheet.board { width: 420mm; min-height: 594mm; padding: 0; }
+.sheet.board .band { background: #111; color: #fff; padding: 6mm 8mm; }
+.sheet.board .band .wordmark { color: #fff; font-size: 30pt; letter-spacing: 3pt; }
+
+</style>
+<style>
+  .poster-head { background: #111; color: #fff; padding: 6mm 8mm; }
+  .poster-head .wordmark { color: #fff; font-size: 20pt; }
+  .num { display: inline-block; width: 8mm; font-weight: bold; color: #0d5c63; }
+  .testlist div { font-size: 9.4pt; line-height: 1.75; border-bottom: .3pt dotted #bbb; padding: .8mm 0; }
+</style>
+</head>
+<body>
+
+<p class="screen-note">
+  <b>Two A3 posters.</b> Frame them, or have them laminated — a laminated poster looks permanent,
+  and permanence is the whole point. Hang the test list beside the bench where customers can watch
+  you work, and the data promise at the counter where they hand the machine over.
+  These two posters do more selling than any boosted post.
+</p>
+
+<!-- ============ POSTER 1 ============ -->
+<section class="sheet a3" style="padding:0;">
+  <div class="poster-head">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div class="wordmark">SECOND SHIFT</div>
+        <div class="tagline" style="color:#ddd;font-size:8.5pt;margin-top:1.5mm;">Repair · Restore · Resell</div>
+      </div>
+      <div style="text-align:right;font-size:8pt;line-height:1.5;color:#ddd;">
+        [Shop address], Kathmandu<br>☎ [98XXXXXXXX]
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:10mm 12mm;">
+    <h1 style="font-size:32pt;margin:0 0 3mm;letter-spacing:-.5pt;">Every laptop we sell<br>is opened and tested on 31 points.</h1>
+    <div style="font-size:12pt;color:#444;margin-bottom:8mm;max-width:200mm;line-height:1.5;">
+      Then it runs for <b>72 hours</b> before it goes on the shelf. If it fails, it does not get sold —
+      it goes back to the bench. This is the list, and you are welcome to watch us work through it.
+    </div>
+
+    <div style="display:flex;gap:14mm;">
+      <div class="testlist" style="flex:1;">
+        <div style="font-size:9pt;letter-spacing:2.5pt;text-transform:uppercase;font-weight:bold;border-bottom:1.4pt solid #111;padding-bottom:1.5mm;margin-bottom:2mm;">Hardware</div>
+        <div><span class="num">01</span>Screen — dead pixels, bright spots, pressure marks</div>
+        <div><span class="num">02</span>Hinges — firm, no cracks at the mounts</div>
+        <div><span class="num">03</span>Keyboard — every single key typed</div>
+        <div><span class="num">04</span>Trackpad and buttons</div>
+        <div><span class="num">05</span>Every USB, HDMI, audio and card port</div>
+        <div><span class="num">06</span>Webcam and microphone</div>
+        <div><span class="num">07</span>Speakers at full volume, both channels</div>
+        <div><span class="num">08</span>Wi-Fi and Bluetooth, real connection test</div>
+        <div><span class="num">09</span>Charger — charges under load, correct wattage</div>
+        <div><span class="num">10</span>Battery health reported to you as a percentage</div>
+        <div><span class="num">11</span>Chassis — no cracks, no missing screws, feet intact</div>
+        <div><span class="num">12</span>Insides — no liquid residue, no bulging cells</div>
+      </div>
+
+      <div class="testlist" style="flex:1;">
+        <div style="font-size:9pt;letter-spacing:2.5pt;text-transform:uppercase;font-weight:bold;border-bottom:1.4pt solid #111;padding-bottom:1.5mm;margin-bottom:2mm;">Software &amp; storage</div>
+        <div><span class="num">13</span>Drive health read from SMART, not guessed</div>
+        <div><span class="num">14</span>Fresh operating system, clean install</div>
+        <div><span class="num">15</span>All drivers present and working</div>
+        <div><span class="num">16</span>Updates applied before handover</div>
+        <div><span class="num">17</span>Sleep, hibernate and wake tested</div>
+        <div><span class="num">18</span>Reboot loop — five clean restarts</div>
+        <div><span class="num">19</span>Thermals under load, no throttling shut-down</div>
+        <div><span class="num">20</span>Fan noise and airflow checked</div>
+        <div><span class="num">21</span>No BIOS or firmware password</div>
+        <div><span class="num">22</span>MacBooks: Activation Lock and Find My confirmed off</div>
+        <div><span class="num">23</span>No school or office device management left on</div>
+        <div><span class="num">24</span>Storage erased and the erase verified</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:14mm;margin-top:7mm;">
+      <div class="testlist" style="flex:1;">
+        <div style="font-size:9pt;letter-spacing:2.5pt;text-transform:uppercase;font-weight:bold;border-bottom:1.4pt solid #111;padding-bottom:1.5mm;margin-bottom:2mm;">Before it is listed</div>
+        <div><span class="num">25</span>72 hours of continuous running, logged twice a day</div>
+        <div><span class="num">26</span>Eight daylight photographs, including screen on</div>
+        <div><span class="num">27</span>Serial number photographed and recorded</div>
+        <div><span class="num">28</span>Battery percentage and drive health written into the listing</div>
+        <div><span class="num">29</span>Price checked against what it actually sells for here</div>
+        <div><span class="num">30</span>Warranty card printed and numbered</div>
+        <div><span class="num">31</span>Entered in the stock register — if it is not there, it is not for sale</div>
+      </div>
+      <div style="flex:1;display:flex;align-items:flex-end;">
+        <div style="border:2pt solid #111;padding:6mm 7mm;width:100%;">
+          <div style="font-size:10pt;letter-spacing:2pt;text-transform:uppercase;font-weight:bold;">What you get with it</div>
+          <div style="font-size:10pt;line-height:1.8;margin-top:2mm;">
+            A printed invoice.<br>
+            A serial-numbered <b>3-month warranty card</b>.<br>
+            Repair within 7 days, replacement within 15, refund less 2% a month.<br>
+            And a shop you can walk back into.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:8mm;font-size:8pt;color:#555;line-height:1.5;border-top:.5pt solid #999;padding-top:3mm;">
+      A used machine is a used machine. We show you the scratches, the battery percentage and the age before you pay —
+      that is why our prices are higher than a phone number in a Facebook group, and why you will still be
+      using the laptop in a year.
+    </div>
+  </div>
+</section>
+
+<!-- ============ POSTER 2 ============ -->
+<section class="sheet a3" style="padding:0;">
+  <div class="poster-head">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div class="wordmark">SECOND SHIFT</div>
+        <div class="tagline" style="color:#ddd;font-size:8.5pt;margin-top:1.5mm;">Repair · Restore · Resell</div>
+      </div>
+      <div style="text-align:right;font-size:8pt;line-height:1.5;color:#ddd;">
+        [Shop address], Kathmandu<br>☎ [98XXXXXXXX]
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:12mm 14mm;">
+    <h1 style="font-size:34pt;margin:0 0 4mm;line-height:1.1;">Your files are not<br>our business.</h1>
+    <div style="font-size:13pt;color:#333;margin-bottom:10mm;max-width:210mm;line-height:1.55;">
+      You are handing us a machine that contains your photographs, your messages,
+      your bank app and maybe your thesis. Here is exactly what happens to it.
+    </div>
+
+    <div style="display:flex;gap:12mm;">
+      <div style="flex:1;border-left:3pt solid #0d5c63;padding-left:7mm;">
+        <div style="font-size:11pt;font-weight:bold;letter-spacing:1pt;text-transform:uppercase;margin-bottom:3mm;">What we do</div>
+        <div style="font-size:11pt;line-height:1.85;">
+          We diagnose the fault and, where possible, fix it without touching your files.<br>
+          If the drive must be wiped, <b>we ask you first</b> and tell you what you will lose.<br>
+          Every drive that leaves this shop for resale is erased and the erase is <b>verified</b>.<br>
+          Every wipe is written on a certificate with the serial number and the method used.
+        </div>
+      </div>
+      <div style="flex:1;border-left:3pt solid #111;padding-left:7mm;">
+        <div style="font-size:11pt;font-weight:bold;letter-spacing:1pt;text-transform:uppercase;margin-bottom:3mm;">What we never do</div>
+        <div style="font-size:11pt;line-height:1.85;">
+          We never copy your files. Not "just in case", not to a USB, not to our own machine.<br>
+          We never browse your photos, messages or documents.<br>
+          We never keep a backup of a customer's data.<br>
+          We never discuss what was on a machine — not with you, not with anyone.
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12mm;border:1.4pt solid #111;padding:7mm 8mm;">
+      <div style="font-size:12pt;line-height:1.7;">
+        <b>One thing we ask of you:</b> back up before you hand it in.
+        We are repairers, not a backup service, and no warranty in the world covers a lost thesis.
+        If you want your files, take them off <b>before</b> the machine comes to us — or ask us to help you,
+        in front of you, on your own drive.
+      </div>
+    </div>
+
+    <div style="margin-top:10mm;display:flex;justify-content:space-between;align-items:flex-end;">
+      <div style="font-size:8.5pt;color:#555;max-width:170mm;line-height:1.55;">
+        Devices left with us are stored in a locked cupboard, separately from stock, and covered under our
+        shop insurance while in our custody. If you have any question about your data, ask for the owner —
+        not the counter.
+      </div>
+      <div style="border:2pt solid #111;padding:3mm 5mm;font-size:10pt;letter-spacing:2pt;font-weight:bold;">
+        SECOND SHIFT
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

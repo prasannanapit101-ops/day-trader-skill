@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Shift — Tax Invoice (A5) &amp; Service Invoice (A5)</title>
+<link rel="stylesheet" href="print.css">
+</head>
+<body>
+
+<p class="screen-note">
+  <b>Two invoices in one file.</b> Page 1 is the <b>sale invoice</b> for a laptop you sell.
+  Page 2 is the <b>repair invoice</b> for work done. Both are A5 — two per A4 sheet.
+  <b>If you are VAT-registered</b>, the shaded fields are mandatory: VAT number, HST/HS code line,
+  tax shown separately, and total in words. Remove the shading before printing.
+  Print on 2-part NCR: white top copy to the customer, coloured copy stays in the file.
+</p>
+
+<!-- ============ 1. SALE INVOICE ============ -->
+<section class="sheet a5">
+
+  <div class="masthead">
+    <div>
+      <div class="wordmark">SECOND SHIFT</div>
+      <div class="tagline">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta">
+      <b>Second Shift Computer Traders</b><br>
+      [Shop address], [Ward], Kathmandu<br>
+      ☎ [98XXXXXXXX] · PAN [XXXXXXXXX]<br>
+      <span style="background:#eee;padding:0 1mm;">VAT No. [XXXXXXXXX]</span>
+    </div>
+  </div>
+
+  <div class="doctitle">
+    <h1>Tax Invoice — Sale of Goods</h1>
+    <div class="np">बिक्री बिल</div>
+  </div>
+
+  <div class="grid" style="margin-bottom:3mm;">
+    <div>
+      <div class="f"><span class="lbl">Invoice no.</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Date (AD)</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Date (BS)</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Buyer name</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Phone</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Buyer PAN</span><span class="line"></span></div>
+    </div>
+  </div>
+
+  <table class="tbl" style="margin-bottom:2.5mm;">
+    <tr>
+      <th style="width:9%;">S.N.</th>
+      <th style="width:45%;">Description of goods</th>
+      <th style="width:12%;">Unit ID</th>
+      <th class="num" style="width:17%;">Amount (NPR)</th>
+    </tr>
+    <tr class="tall">
+      <td>1</td>
+      <td>
+        Used / refurbished laptop — <span style="display:inline-block;width:38mm;border-bottom:.4pt dotted #999;"></span><br>
+        <span class="xs">Brand, model, CPU / RAM / storage:</span>
+        <span style="display:inline-block;width:100%;border-bottom:.4pt dotted #999;height:2.6mm;"></span>
+        <span class="xs">Serial no.:</span>
+        <span style="display:inline-block;width:52mm;border-bottom:.4pt dotted #999;height:2.6mm;"></span>
+        <span class="xs">&nbsp;HST/HS code:</span>
+        <span style="display:inline-block;width:22mm;border-bottom:.4pt dotted #999;height:2.6mm;background:#eee;"></span>
+      </td>
+      <td><span style="display:inline-block;width:100%;height:3mm;"></span></td>
+      <td class="num"><span style="display:inline-block;width:100%;height:3mm;"></span></td>
+    </tr>
+    <tr class="tall">
+      <td>2</td><td><span class="xs">Accessories supplied: charger ☐ &nbsp; bag ☐ &nbsp; mouse ☐ &nbsp; other:</span></td>
+      <td></td><td class="num"></td>
+    </tr>
+    <tr class="tall"><td>3</td><td></td><td></td><td class="num"></td></tr>
+  </table>
+
+  <div style="display:flex;gap:5mm;">
+    <div style="flex:1;">
+      <div class="box" style="padding:2mm;">
+        <div class="boxh" style="font-size:6pt;">Warranty on this sale</div>
+        <div class="checks" style="font-size:6.6pt;">
+          <span class="c"><span class="cb"></span>3 months, per card <b>W-<span style="display:inline-block;width:9mm;border-bottom:.4pt dotted #999;"></span></b></span>
+          <span class="c"><span class="cb"></span>No warranty (sold as-is)</span>
+        </div>
+        <div class="xs" style="margin-top:1.2mm;">Repair → replace → refund less 2%/month. Excludes drops, liquid, software, battery runtime.</div>
+      </div>
+      <div class="xs">
+        Goods once sold are not returnable except as provided by the warranty above and
+        Nepal's Consumer Protection Act, 2075. Sealed items: 15 days. Used goods: as warranted.
+      </div>
+    </div>
+    <div class="totals">
+      <div class="tr"><span>Subtotal</span><span>—</span></div>
+      <div class="tr"><span>Less discount</span><span>—</span></div>
+      <div class="tr"><span style="background:#eee;padding:0 1mm;">Taxable value</span><span style="background:#eee;padding:0 1mm;">—</span></div>
+      <div class="tr"><span style="background:#eee;padding:0 1mm;">VAT 13%</span><span style="background:#eee;padding:0 1mm;">—</span></div>
+      <div class="tr grand"><span>TOTAL (NPR)</span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="f" style="margin-top:2.5mm;">
+    <span class="lbl">In words</span><span class="line"></span>
+  </div>
+
+  <div class="grid" style="margin-top:1mm;">
+    <div>
+      <div class="checks" style="font-size:6.6pt;">
+        <span class="c"><span class="cb"></span>Cash</span>
+        <span class="c"><span class="cb"></span>eSewa</span>
+        <span class="c"><span class="cb"></span>Khalti</span>
+        <span class="c"><span class="cb"></span>Bank</span>
+        <span class="c"><span class="cb"></span>Fonepay</span>
+      </div>
+    </div>
+    <div class="sigs" style="margin:0;gap:6mm;">
+      <div class="sig"><div class="rule" style="height:8mm;"></div><div class="cap">Buyer signature</div></div>
+      <div class="sig"><div class="rule" style="height:8mm;"></div><div class="cap">For Second Shift</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Thank you. Keep this invoice — it is your warranty and your proof of purchase.</span>
+    <span>Second Shift · Kathmandu</span>
+  </div>
+</section>
+
+<!-- ============ 2. SERVICE INVOICE ============ -->
+<section class="sheet a5">
+
+  <div class="masthead">
+    <div>
+      <div class="wordmark">SECOND SHIFT</div>
+      <div class="tagline">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta">
+      <b>Second Shift Computer Traders</b><br>
+      [Shop address], [Ward], Kathmandu<br>
+      ☎ [98XXXXXXXX] · PAN [XXXXXXXXX]<br>
+      <span style="background:#eee;padding:0 1mm;">VAT No. [XXXXXXXXX]</span>
+    </div>
+  </div>
+
+  <div class="doctitle">
+    <h1>Service Invoice — Repair</h1>
+    <div class="np">मर्मत बिल</div>
+  </div>
+
+  <div class="grid" style="margin-bottom:2.5mm;">
+    <div>
+      <div class="f"><span class="lbl">Invoice no.</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Job no.</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Date (AD / BS)</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Customer</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Phone</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Machine / serial</span><span class="line"></span></div>
+    </div>
+  </div>
+
+  <table class="tbl" style="margin-bottom:2mm;">
+    <tr>
+      <th style="width:8%;">S.N.</th>
+      <th style="width:46%;">Work done / part supplied</th>
+      <th style="width:12%;">Part warranty</th>
+      <th class="num" style="width:16%;">Amount</th>
+    </tr>
+    <tr class="tall"><td>1</td><td></td><td></td><td class="num"></td></tr>
+    <tr class="tall"><td>2</td><td></td><td></td><td class="num"></td></tr>
+    <tr class="tall"><td>3</td><td></td><td></td><td class="num"></td></tr>
+    <tr class="tall"><td>4</td><td></td><td></td><td class="num"></td></tr>
+  </table>
+
+  <div style="display:flex;gap:5mm;">
+    <div style="flex:1;">
+      <div class="box" style="padding:1.8mm 2mm;margin-bottom:2mm;">
+        <div class="boxh" style="font-size:5.8pt;">Diagnostic</div>
+        <div class="xs">NPR 500 charged on intake and <b>waived if you proceed with the repair</b>.
+        Fault found: <span style="display:inline-block;width:30mm;border-bottom:.4pt dotted #999;"></span></div>
+      </div>
+      <div class="xs">
+        <b>Repair warranty:</b> parts we supplied and fitted are covered 1–3 months as noted above;
+        our labour is covered for the same period. This does <b>not</b> cover a new or unrelated fault,
+        physical damage, liquid, or software. No invoice means no warranty.
+      </div>
+    </div>
+    <div class="totals">
+      <div class="tr"><span>Parts</span><span>—</span></div>
+      <div class="tr"><span>Labour</span><span>—</span></div>
+      <div class="tr"><span>Diagnostic (waived)</span><span>—</span></div>
+      <div class="tr"><span style="background:#eee;padding:0 1mm;">VAT 13%</span><span style="background:#eee;padding:0 1mm;">—</span></div>
+      <div class="tr grand"><span>TOTAL (NPR)</span><span>—</span></div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:3mm;">
+    <div>
+      <div class="xs" style="line-height:1.5;">
+        <b>Collected by:</b> name <span style="display:inline-block;width:26mm;border-bottom:.4pt solid #666;"></span><br>
+        Phone <span style="display:inline-block;width:26mm;border-bottom:.4pt solid #666;"></span>
+        &nbsp; Date <span style="display:inline-block;width:20mm;border-bottom:.4pt solid #666;"></span>
+      </div>
+    </div>
+    <div class="sigs" style="margin:0;gap:6mm;">
+      <div class="sig"><div class="rule" style="height:8mm;"></div><div class="cap">Received by customer</div></div>
+      <div class="sig"><div class="rule" style="height:8mm;"></div><div class="cap">For Second Shift</div></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>Devices not collected within 60 days of a completed repair may be sold to recover costs, after written notice.</span>
+    <span>Second Shift · Kathmandu</span>
+  </div>
+</section>
+
+</body>
+</html>

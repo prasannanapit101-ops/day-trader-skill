@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Second Shift — Customer Repair Authorisation &amp; Handover (A5)</title>
+<style>
+/* ============================================================
+   SECOND SHIFT — print stylesheet for all shop paperwork
+   Design rule: black on white only. No ink-heavy fills, so these
+   photocopy and duplicate cleanly onto carbonless (NCR) books.
+   ============================================================ */
+
+@page { size: A4; margin: 0; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #dedede;
+  color: #111;
+  font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", sans-serif;
+  font-size: 8.6pt;
+  line-height: 1.32;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ---- the sheet -------------------------------------------------- */
+.sheet {
+  position: relative;
+  background: #fff;
+  margin: 0 auto 10mm;
+  padding: 11mm 12mm;
+  overflow: hidden;
+}
+.sheet.a4 { width: 210mm; min-height: 297mm; }
+.sheet.a5 { width: 148mm; min-height: 210mm; padding: 8mm 9mm; }
+.sheet.a6 { width: 105mm; min-height: 148mm; padding: 6mm 7mm; }
+.sheet.a3 { width: 297mm; min-height: 420mm; padding: 16mm 18mm; }
+.sheet.land { width: 297mm; min-height: 210mm; }
+.sheet.a5.land { width: 210mm; min-height: 148mm; }
+
+@media screen {
+  body { padding: 8mm 0 20mm; }
+  .sheet { box-shadow: 0 1px 8px rgba(0,0,0,.28); }
+}
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .sheet { margin: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .noprint { display: none !important; }
+}
+
+/* ---- masthead --------------------------------------------------- */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1.6pt solid #111;
+  padding-bottom: 2mm;
+  margin-bottom: 3mm;
+}
+.wordmark {
+  font-size: 15pt;
+  font-weight: bold;
+  letter-spacing: 1.6pt;
+  line-height: 1;
+}
+.wordmark.sm { font-size: 11pt; letter-spacing: 1.2pt; }
+.tagline {
+  font-size: 6.6pt;
+  letter-spacing: 1.4pt;
+  text-transform: uppercase;
+  color: #444;
+  margin-top: 1.2mm;
+}
+.shop-meta {
+  text-align: right;
+  font-size: 6.8pt;
+  line-height: 1.45;
+  color: #222;
+}
+
+/* ---- document title --------------------------------------------- */
+.doctitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 2.5mm;
+}
+.doctitle h1 {
+  font-size: 10.5pt;
+  letter-spacing: 2pt;
+  text-transform: uppercase;
+  margin: 0;
+  font-weight: bold;
+}
+.doctitle .np {
+  font-family: "Noto Sans Devanagari", "Mangal", "Kohinoor Devanagari", sans-serif;
+  font-size: 9pt;
+  color: #333;
+}
+.copyflag {
+  font-size: 6.4pt;
+  letter-spacing: 1.2pt;
+  text-transform: uppercase;
+  border: .6pt solid #111;
+  padding: .8mm 2mm;
+  font-weight: bold;
+}
+
+/* ---- fields ----------------------------------------------------- */
+.grid { display: flex; gap: 4mm; }
+.grid > * { flex: 1; }
+
+.f {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5mm;
+  margin-bottom: 2.1mm;
+  font-size: 7.6pt;
+}
+.f .lbl {
+  white-space: nowrap;
+  font-size: 6.6pt;
+  letter-spacing: .5pt;
+  text-transform: uppercase;
+  color: #333;
+  padding-bottom: .4mm;
+}
+.f .line {
+  flex: 1;
+  border-bottom: .5pt solid #666;
+  min-height: 3.6mm;
+}
+.f .line.tight { border-bottom: .5pt dotted #999; }
+
+table.tbl { width: 100%; border-collapse: collapse; }
+table.tbl th {
+  font-size: 6.4pt;
+  letter-spacing: .7pt;
+  text-transform: uppercase;
+  text-align: left;
+  border-bottom: .9pt solid #111;
+  border-top: .9pt solid #111;
+  padding: 1.4mm 1.5mm;
+  font-weight: bold;
+  background: #f2f2f2;
+}
+table.tbl td {
+  border-bottom: .4pt solid #bbb;
+  padding: 1.6mm 1.5mm;
+  vertical-align: top;
+  font-size: 7.8pt;
+}
+table.tbl td.num, table.tbl th.num { text-align: right; }
+table.tbl tr.tall td { height: 7.5mm; }
+.ruled td { border-bottom: .5pt solid #555 !important; }
+
+/* ---- blocks ----------------------------------------------------- */
+.box {
+  border: .7pt solid #111;
+  padding: 2.4mm 3mm;
+  margin-bottom: 2.6mm;
+}
+.box.grey { background: #f4f4f4; }
+.box .boxh {
+  font-size: 6.6pt;
+  letter-spacing: 1.1pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 1.6mm;
+}
+.section-h {
+  font-size: 7pt;
+  letter-spacing: 1.5pt;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-bottom: .7pt solid #111;
+  padding-bottom: 1mm;
+  margin: 3.4mm 0 2mm;
+}
+.small { font-size: 6.8pt; line-height: 1.45; }
+.xs { font-size: 6.2pt; line-height: 1.4; color: #333; }
+.muted { color: #555; }
+.center { text-align: center; }
+.right { text-align: right; }
+.b { font-weight: bold; }
+.mt0 { margin-top: 0; }
+.mb0 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.accent { color: #0d5c63; }
+
+/* ---- checkbox --------------------------------------------------- */
+.cb {
+  display: inline-block;
+  width: 2.6mm;
+  height: 2.6mm;
+  border: .6pt solid #111;
+  margin-right: 1.2mm;
+  vertical-align: -.35mm;
+}
+.checks { display: flex; flex-wrap: wrap; gap: 1mm 4.5mm; font-size: 7.2pt; }
+.checks .c { white-space: nowrap; }
+
+/* ---- signature -------------------------------------------------- */
+.sigs { display: flex; gap: 8mm; margin-top: 4mm; }
+.sig { flex: 1; }
+.sig .rule { border-bottom: .7pt solid #111; height: 9mm; }
+.sig .cap {
+  font-size: 6.2pt;
+  letter-spacing: .8pt;
+  text-transform: uppercase;
+  padding-top: 1mm;
+  color: #333;
+}
+
+/* ---- totals ----------------------------------------------------- */
+.totals { width: 62mm; margin-left: auto; }
+.totals .tr {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: .4pt solid #ccc;
+  padding: 1.3mm 0;
+  font-size: 7.8pt;
+}
+.totals .tr.grand {
+  border-bottom: 1.4pt double #111;
+  border-top: .9pt solid #111;
+  font-weight: bold;
+  font-size: 9pt;
+  padding-top: 1.8mm;
+}
+
+/* ---- footer ----------------------------------------------------- */
+.foot {
+  position: absolute;
+  left: 12mm; right: 12mm; bottom: 7mm;
+  border-top: .5pt solid #999;
+  padding-top: 1.4mm;
+  font-size: 6pt;
+  color: #444;
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+}
+
+/* ---- laptop condition diagram ---------------------------------- */
+.diagram { text-align: center; }
+.diagram svg { width: 100%; height: auto; }
+
+/* ---- price board / poster -------------------------------------- */
+.board h1 { font-size: 26pt; letter-spacing: 3pt; margin: 0; }
+.board .sub { font-size: 11pt; letter-spacing: 4pt; text-transform: uppercase; color: #0d5c63; }
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2mm;
+  border-bottom: .4pt dotted #888;
+  padding: 2.1mm 0;
+  font-size: 11pt;
+}
+.price-row .name { flex: 1; }
+.price-row .det { font-size: 8pt; color: #555; }
+.price-row .cost { font-weight: bold; white-space: nowrap; }
+.col2 { column-count: 2; column-gap: 12mm; }
+
+/* ---- labels / stickers ----------------------------------------- */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 3mm; }
+.tag {
+  width: 58mm;
+  height: 38mm;
+  border: .5pt dashed #777;
+  padding: 2mm 2.5mm;
+  font-size: 6.2pt;
+  line-height: 1.35;
+}
+.tag .tid { font-size: 13pt; font-weight: bold; letter-spacing: 1pt; }
+.seal {
+  width: 44mm;
+  height: 21mm;
+  border: .5pt dashed #777;
+  padding: 1.6mm;
+  font-size: 5.8pt;
+}
+.seal .sealtxt { font-weight: bold; font-size: 6.6pt; letter-spacing: .6pt; }
+
+/* ---- helper note (screen only) --------------------------------- */
+.screen-note {
+  max-width: 190mm;
+  margin: 0 auto 8mm;
+  font-size: 8.5pt;
+  color: #333;
+  line-height: 1.5;
+}
+@media print { .screen-note { display: none; } }
+
+/* ---- board sizes (added for the price list) --------------------- */
+.sheet.board { width: 420mm; min-height: 594mm; padding: 0; }
+.sheet.board .band { background: #111; color: #fff; padding: 6mm 8mm; }
+.sheet.board .band .wordmark { color: #fff; font-size: 30pt; letter-spacing: 3pt; }
+
+</style>
+</head>
+<body>
+
+<p class="screen-note">
+  <b>Two forms, both A5.</b> Page 1 is the <b>job sheet</b> — the working document that follows the
+  laptop across the bench, and the thing you photograph for the customer's WhatsApp update.
+  Page 2 is the <b>handover checklist</b> — the last five minutes before the customer walks out,
+  which is where most warranty disputes are actually won or lost.
+</p>
+
+<!-- ============ 1. JOB SHEET ============ -->
+<section class="sheet a5">
+
+  <div class="masthead">
+    <div>
+      <div class="wordmark sm">SECOND SHIFT</div>
+      <div class="tagline">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta">
+      <b>JOB SHEET — stays in the shop</b><br>
+      Job no. ________ · Intake slip no. ________
+    </div>
+  </div>
+
+  <div class="doctitle" style="margin-bottom:2mm;">
+    <h1 style="font-size:9pt;letter-spacing:1.6pt;">Repair Authorisation &amp; Job Sheet</h1>
+  </div>
+
+  <div class="grid" style="margin-bottom:2mm;">
+    <div>
+      <div class="f"><span class="lbl">Customer</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Phone</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Machine</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Serial</span><span class="line"></span></div>
+    </div>
+  </div>
+
+  <div class="section-h" style="margin-top:1mm;">Diagnosis</div>
+  <table class="tbl" style="margin-bottom:2mm;">
+    <tr class="ruled">
+      <td style="width:34%;font-size:6.8pt;">Fault confirmed</td>
+      <td style="font-size:6.8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #ccc;height:3mm;"></span></td>
+    </tr>
+    <tr class="ruled">
+      <td style="font-size:6.8pt;">Root cause</td>
+      <td style="font-size:6.8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #ccc;height:3mm;"></span></td>
+    </tr>
+    <tr class="ruled">
+      <td style="font-size:6.8pt;">Parts required</td>
+      <td style="font-size:6.8pt;"><span style="display:inline-block;width:100%;border-bottom:.4pt dotted #ccc;height:3mm;"></span></td>
+    </tr>
+    <tr class="ruled">
+      <td style="font-size:6.8pt;">Data at risk?</td>
+      <td style="font-size:6.8pt;">☐ No &nbsp; ☐ Yes — customer told to back up &nbsp; ☐ Drive may need replacing</td>
+    </tr>
+  </table>
+
+  <div class="section-h" style="margin-top:0;">Quotation approved by the customer</div>
+  <div class="grid" style="margin-bottom:1mm;">
+    <div>
+      <div class="f"><span class="lbl">Parts</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Labour</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Diagnostic</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Total quoted</span><span class="line" style="border-bottom:.9pt solid #111;"></span></div>
+    </div>
+  </div>
+  <div class="xs" style="margin-bottom:2mm;">
+    Approved by: ☐ In person &nbsp; ☐ Phone call (time ______) &nbsp; ☐ WhatsApp (screenshot saved) &nbsp; ☐ Message only — <b>no approval</b>
+    &nbsp;&nbsp; Date/time ____________________
+  </div>
+
+  <div class="section-h" style="margin-top:0;">Bench record</div>
+  <table class="tbl">
+    <tr class="ruled"><td style="width:34%;font-size:6.8pt;">Work done</td><td></td></tr>
+    <tr class="ruled"><td style="font-size:6.8pt;">Parts fitted (with own warranty)</td><td></td></tr>
+    <tr class="ruled"><td style="font-size:6.8pt;">Serial / part numbers used</td><td></td></tr>
+    <tr class="ruled"><td style="font-size:6.8pt;">Photos taken of the fault</td><td style="font-size:6.8pt;">☐ before &nbsp; ☐ after &nbsp; ☐ saved to job folder</td></tr>
+    <tr class="ruled"><td style="font-size:6.8pt;">Time on bench</td><td style="font-size:6.8pt;">Started ______ &nbsp; Finished ______ &nbsp; Hours ______</td></tr>
+  </table>
+
+  <div class="grid" style="margin-top:2.5mm;gap:4mm;">
+    <div style="flex:1;">
+      <div class="box" style="padding:1.8mm 2mm;">
+        <div class="boxh" style="font-size:5.8pt;">Before you call the customer</div>
+        <div class="checks" style="font-size:6.4pt;flex-direction:column;gap:.9mm;">
+          <span class="c"><span class="cb"></span>Fault actually fixed, tested twice</span>
+          <span class="c"><span class="cb"></span>No new fault introduced</span>
+          <span class="c"><span class="cb"></span>All screws back, seals applied</span>
+          <span class="c"><span class="cb"></span>Drive wiped or data handled as agreed</span>
+          <span class="c"><span class="cb"></span>Customer's files not copied anywhere</span>
+        </div>
+      </div>
+    </div>
+    <div style="flex:.85;">
+      <div class="box grey" style="padding:1.8mm 2mm;">
+        <div class="boxh" style="font-size:5.8pt;">Money</div>
+        <div class="xs" style="line-height:1.6;">
+          Parts cost &nbsp; NPR __________<br>
+          Charged &nbsp;&nbsp;&nbsp;&nbsp; NPR __________<br>
+          <b>Gross &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; NPR __________</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sigs" style="margin-top:2mm;gap:7mm;">
+    <div class="sig"><div class="rule" style="height:8mm;"></div><div class="cap">Technician</div></div>
+    <div class="sig"><div class="rule" style="height:8mm;"></div><div class="cap">Checked by (second pair of eyes)</div></div>
+  </div>
+</section>
+
+<!-- ============ 2. HANDOVER ============ -->
+<section class="sheet a5">
+
+  <div class="masthead">
+    <div>
+      <div class="wordmark sm">SECOND SHIFT</div>
+      <div class="tagline">Repair · Restore · Resell</div>
+    </div>
+    <div class="shop-meta">
+      <b>HANDOVER — one per device</b><br>
+      Job no. ________
+    </div>
+  </div>
+
+  <div class="doctitle" style="margin-bottom:2mm;">
+    <h1 style="font-size:9pt;letter-spacing:1.6pt;">Handover Checklist</h1>
+    <div class="np">बुझाउने जाँचसूची</div>
+  </div>
+
+  <div class="grid" style="margin-bottom:2.5mm;">
+    <div>
+      <div class="f"><span class="lbl">Customer</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Collected by</span><span class="line"></span></div>
+    </div>
+    <div>
+      <div class="f"><span class="lbl">Phone</span><span class="line"></span></div>
+      <div class="f"><span class="lbl">Date / time out</span><span class="line"></span></div>
+    </div>
+  </div>
+
+  <div class="section-h" style="margin-top:0;">Shown to the customer, working, before payment</div>
+  <div class="checks" style="margin-bottom:2mm;font-size:6.8pt;">
+    <span class="c"><span class="cb"></span>Powers on and boots</span>
+    <span class="c"><span class="cb"></span>Screen, brightness</span>
+    <span class="c"><span class="cb"></span>Keyboard, trackpad</span>
+    <span class="c"><span class="cb"></span>Wi-Fi connected</span>
+    <span class="c"><span class="cb"></span>Sound</span>
+    <span class="c"><span class="cb"></span>Charging</span>
+    <span class="c"><span class="cb"></span>USB / HDMI</span>
+    <span class="c"><span class="cb"></span>Battery % ______</span>
+    <span class="c"><span class="cb"></span>Webcam</span>
+    <span class="c"><span class="cb"></span>Original fault demonstrated fixed</span>
+  </div>
+
+  <div class="section-h" style="margin-top:0;">Paper given to the customer</div>
+  <div class="checks" style="margin-bottom:2mm;font-size:6.8pt;">
+    <span class="c"><span class="cb"></span>Invoice</span>
+    <span class="c"><span class="cb"></span>Warranty card (number recorded)</span>
+    <span class="c"><span class="cb"></span>Signed intake slip returned</span>
+    <span class="c"><span class="cb"></span>Old parts returned or offered</span>
+    <span class="c"><span class="cb"></span>Charger and accessories back</span>
+  </div>
+
+  <div class="section-h" style="margin-top:0;">Said out loud, every time</div>
+  <div class="box" style="padding:2mm 2.5mm;margin-bottom:2mm;">
+    <div style="font-size:7pt;line-height:1.5;">
+      “This is tested and working. Your warranty runs to <b>____________</b>.
+      It does not cover drops, spills, cracked screens or software. Keep the card and the invoice —
+      no card, no warranty. If anything goes wrong, call this number before anyone else opens it.”
+    </div>
+  </div>
+
+  <div class="checks" style="margin-bottom:2mm;font-size:6.8pt;">
+    <span class="c"><span class="cb"></span>Asked for a Google review, in person</span>
+    <span class="c"><span class="cb"></span>Asked if they know anyone selling a laptop</span>
+    <span class="c"><span class="cb"></span>Added to WhatsApp broadcast list (with consent)</span>
+  </div>
+
+  <div class="sigs" style="margin-top:3mm;gap:7mm;">
+    <div class="sig"><div class="rule" style="height:10mm;"></div><div class="cap">Customer signature — received in working order</div></div>
+    <div class="sig"><div class="rule" style="height:10mm;"></div><div class="cap">Handed over by</div></div>
+  </div>
+
+  <div class="foot">
+    <span>Uncollected after 60 days? Written notice, then the stock procedure.</span>
+  </div>
+</section>
+
+</body>
+</html>
