@@ -38,7 +38,8 @@ STICKERS  (STICKERS.pdf)
 
   09  Asset tags SS-001 and up .... every laptop, on the base beside the serial
   16  Warranty stickers ........... on the lid of every refurb sold, and every warranted repair
-                                   "3 MONTHS · DO NOT REMOVE · removing ends the warranty"
+                                   two blank lines — DEVICE and BATTERY months — write them in
+                                   at issue; "DO NOT REMOVE", removing ends the warranty
   17  Security seal stickers ...... over one chassis screw and one seam; a broken seal is
                                    how you prove someone else opened the machine
   18  Shelf / price stickers ...... TESTED · 31 points · 72 hours · wiped — model, unit, NPR
